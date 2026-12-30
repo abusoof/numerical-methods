@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الطرق العددية</title>
-<meta name="claude:search" content="Interactive Arabic study page for a numerical methods final exam. Ten short lessons on errors, rounding, derivatives, Taylor and Maclaurin series, bisection and Newton-Raphson, with questions to solve after every example and a final review. Dark and light looks, works on phones.">
+<meta name="claude:search" content="Interactive study page in Arabic and English for a numerical methods final exam. Ten short lessons on errors, rounding, derivatives, Taylor and Maclaurin series, bisection and Newton-Raphson, with questions to solve after every example and a final review. Dark and light looks, works on phones.">
 <!-- Study page for الطرق العددية (NUME301), final exam 31/12/2026. Made from the study-page skill template. ?test solves every question, ?all opens everything. -->
 <script>
 var EXAM = {
@@ -13,6 +13,11 @@ var EXAM = {
   key: 'numerical-methods-2026'
 };
 document.documentElement.classList.add('js');
+/* Arabic or English: the choice saved on this device. The page opens in Arabic. Set before the page is drawn */
+(function (t) {
+  try { t = localStorage.getItem('study-lang'); } catch (e) {}
+  t = t === 'en' ? 'en' : 'ar'; document.documentElement.lang = t; document.documentElement.dir = t === 'en' ? 'ltr' : 'rtl';
+})();
 /* dark or light: the choice saved on this device, or the look of the device itself. Set before the page is drawn, so the other look never flashes */
 (function (t) {
   try { t = localStorage.getItem('study-look'); } catch (e) {}
@@ -236,6 +241,25 @@ html:not(.js) article{padding-top:26px;margin-bottom:40px;border-top:1px solid v
 html:not(.js) article::before{content:attr(data-title);display:block;margin-bottom:12px;font:700 26px/1.4 Kufam,Vazirmatn,sans-serif}
 html:not(.js) .gate[data-kind=in]::after{content:'الجواب: ' attr(data-one);display:block;margin-top:8px;font-weight:700}
 html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .in::before{content:attr(data-one);display:inline-block;min-width:44px;margin:0 3px;padding:0 8px;border-radius:9px;background:var(--fill);font-style:normal;text-align:center}
+/* two languages: a text holds its Arabic (.l-ar) and its English (.l-en), and the page shows one of them */
+:root[lang=en] .l-ar,:root[lang=ar] .l-en{display:none!important}
+.tops{display:flex;flex:none;gap:6px}.tops .round{width:44px;height:44px}.lang{background:var(--fill);font:700 15px/1 Vazirmatn,sans-serif}
+@media(min-width:961px){.brand{gap:9px}.brand strong{font-size:19px}}
+/* the English page runs from left to right */
+:root[lang=en] nav{border-left:0;border-right:1px solid var(--hair)}:root[lang=en] .lost{left:auto;right:18px}:root[lang=en] .back .ic,:root[lang=en] .go2 .ic{transform:scaleX(-1)}
+:root[lang=en] .flow[style],:root[lang=en] table[dir=rtl],:root[lang=en] table.txt{direction:ltr!important}:root[lang=en] .txt td,:root[lang=en] .txt th,:root[lang=en] .viz .why,:root[lang=en] .turn-on .btn{text-align:left}
+:root[lang=en] table[dir=rtl] .r>:first-child{border-radius:14px 0 0 14px}:root[lang=en] table[dir=rtl] .r>:last-child{border-radius:0 14px 14px 0}
+:root[lang=en] .scroll.wide::before{content:'Slide the table left and right to see the rest';direction:ltr}
+/* a question is in English in both. .trans adds the Arabic (.qa) under it, and the English stays */
+.gate .gh,.gate .opt,.qe{direction:ltr;text-align:left}
+.qa{display:none}.gate.tr .qa{display:block}
+.gate>.qa{margin:14px 0 10px;padding:12px 0 0;border-top:1px solid var(--hair);animation:rise 240ms ease-out}.gate>.qa p{margin:0;font-weight:400}.gate>.qa p+p{margin-top:8px}
+.opt .qa{font-weight:400;font-size:15px}
+.trans{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:0;border-radius:99px;background:var(--fill);color:var(--text);font:600 14px Vazirmatn,sans-serif;cursor:pointer;transition:background var(--ease),transform var(--ease)}
+.trans[aria-pressed=true]{background:var(--text);color:var(--page)}.trans:active{transform:scale(.97)}@media(hover:hover){.trans[aria-pressed=false]:hover{background:var(--hair)}}
+@media(max-width:600px){.gate .gh{display:flex;flex-flow:row-reverse wrap;gap:8px}.gate .gh>.lk,.gate .gh>.ul{display:none!important}.gate .qt{display:contents}.trans{padding:0 13px}
+.gate .qt>.pill{order:1;margin-right:auto;padding:0 12px;gap:7px}.gate .qt>p{order:2;flex:1 0 100%;margin:0;text-wrap:pretty}:root[lang=en] .lost{right:12px}}
+@media(max-width:389px){:root[lang=en] .txt .c{white-space:normal}} /* English words are longer: on a small phone a formula in a table takes two lines */
 .all nav,.all .lost{display:none!important}.all .app{display:block}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -1220,6 +1244,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 <symbol id="i-lock-keyhole-open" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /> <rect width="18" height="12" x="3" y="10" rx="2" /> <path d="M7 10V7a5 5 0 0 1 9.33-2.5" /></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
 <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
@@ -1241,6 +1266,1662 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
 <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol></svg>
+<!-- The English of the page. "= " an Arabic text as it is written in the lessons, without its marks. "+ " its English. "~ " the Arabic that the translation button shows, when it is another text.
+     When an Arabic line in a lesson changes, change its "= " line too. ?test names every text that has no pair. -->
+<script type="text/plain" id="en">
+# the page itself: buttons, headings and replies
+= الطرق العددية
++ Numerical Methods
+= مراجعة قبل الامتحان
++ Review before the exam
+= الأسئلة التي أخطأت فيها، وخلاصة كل درس
++ The questions you got wrong, and a summary of every lesson
+= خلاصة كل الدروس
++ A summary of every lesson
+= العودة إلى الدروس
++ Back to lessons
+= أنهيت الدرس، افتح التالي
++ Lesson done, open the next one
+= أنهيت كل الدروس
++ All lessons finished
+= أعد هذا الدرس من البداية
++ Restart this lesson
+= ابدأ من جديد
++ Start over
+= أظهر السطر
++ Show the line
+= ما السطر التالي؟
++ What is the next line?
+= الجواب
++ Answer
+= تحقق
++ Check
+= ترجمة
++ Translate
+= لم أفهم
++ I'm lost
+= صحيح.
++ Correct.
+= اكتب الجواب أولًا.
++ Write your answer first.
+= ليس هذا هو الجواب.
++ That is not the answer.
+= راجع الخانات التي لم يصبح إطارها أخضر.
++ Check the boxes whose border did not turn green.
+= ما كتبته صحيح. أكمل الخانات الباقية.
++ What you wrote is correct. Fill in the other boxes.
+= أسئلة أخطأت فيها
++ Questions you got wrong
+= أجب عنها مرة ثانية. كل سؤال تجيب عنه يخرج من القائمة.
++ Answer them again. Each question you answer leaves the list.
+= لا يوجد سؤال أخطأت فيه وبقي بلا حل.
++ There is no question you got wrong and left unsolved.
+= الأسئلة التي تخطئ فيها في الدروس تُجمع هنا.
++ The questions you get wrong in the lessons are collected here.
+= خلاصة كل درس
++ Summary of every lesson
+# errors
+= الأخطاء وكتابة الأعداد
++ Errors and writing numbers
+= الأخطاء العددية
++ Numerical Errors
+= اسمها في الملزمة: Numerical Errors
++ Same name in the handout
+= 5 أمثلة في المراجعة
++ 5 examples in the review file
+= ملف المراجعة، صفحة 1
++ Review file, page 1
+= فيديو الشرح، 13 دقيقة
++ Video lesson, 13 minutes
+= شرح المادة، 7 فيديوهات
++ Full course, 7 videos
+= لدينا طاولة من المفترض أن يكون طولها 80 سنتيمترًا. قسناها فكان طولها 78 سنتيمترًا.
++ We have a table that should be {80} centimeters long. We measured it and got {78} centimeters.
+= العدد الحقيقي True value
++ True value
+= العدد التقريبي Approximate value
++ Approximate value
+= نريد أن نعرف كم ابتعد قياسنا عن الطول الحقيقي، فنطرح التقريبي من الحقيقي:
++ We want to know how far our measurement is from the true length, so we subtract the approximate value from the true one:
+= ابتعدنا سنتيمترين.
++ We are off by two centimeters.
+= طاولة ثانية طولها الحقيقي 125 سنتيمترًا، وقسناها فكان طولها 127.5. اطرح التقريبي من الحقيقي. كم الناتج؟
++ The true length of a second table is {125} cm. We measured it and got {127.5} cm. Subtract the approximate value from the true value. What is the result?
+= ابدأ بالعدد الحقيقي: 125 − 127.5.
++ Start with the true value: 125 − 127.5.
+= صحيح. لكن الناتج سالب، ولا يمكن أن نبتعد عن شيء بمقدار سالب.
++ Correct. But the result is negative, and we cannot be off by a negative amount.
+= انتبه إلى الترتيب: الحقيقي ناقص التقريبي، أي 125 − 127.5.
++ Watch the order: true minus approximate, that is 125 − 127.5.
+= من أين جاءت الإشارة السالبة؟
++ Where did the minus sign come from?
+= قياس الطاولة الأولى كان أقصر من طولها الحقيقي، وقياس الثانية كان أطول منه، فانقلبت الإشارة. أما الابتعاد نفسه فهو 2.5 مهما كان ترتيب الطرح.
++ The first table was measured shorter than its true length, and the second one longer, so the sign flipped. The distance itself is {2.5}, whichever way we subtract.
+= نُبقي المقدار ونحذف الإشارة بخطين عموديين اسمهما القيمة المطلقة:
++ We keep the size and drop the sign with two vertical bars, called the absolute value:
+= الآن يصلح الحساب لأي قياس، سواء كان أقصر من الحقيقي أو أطول. ناتجه اسمه الخطأ المطلق:
++ Now the calculation works for any measurement, shorter or longer than the true length. Its result is called the absolute error:
+= Absolute Error الخطأ المطلق
++ Absolute Error
+= الخطأ المطلق
++ Absolute error
+= العدد الحقيقي
++ True value
+= العدد التقريبي
++ Approximate value
+= حرارة جسم 37 درجة، وقرأها الميزان 38.5. كم الخطأ المطلق؟
++ The temperature of an object is {37} degrees, and the thermometer reads {38.5}. What is the absolute error?
+= اطرح 38.5 من 37، ثم احذف الإشارة.
++ Subtract 38.5 from 37, then drop the sign.
+= صحيح. الفرق −1.5، وبين الخطين يصبح 1.5.
++ Correct. The difference is −1.5, and between the bars it becomes 1.5.
+= الخطأ المطلق بلا إشارة. ضع الطرح بين الخطين العموديين.
++ The absolute error has no sign. Put the subtraction between the two vertical bars.
+= في أيّ الطاولتين كان قياسنا أسوأ؟
++ Which table did we measure worse?
+= نعود إلى الطاولتين. الأولى طولها 80 وابتعدنا عنه 2، والثانية طولها 125 وابتعدنا عنه 2.5. الخطأ المطلق يقول إن الثانية أسوأ، لأنه يرى الابتعاد وحده، ولا يرى أن الطاولة الثانية أطول.
++ Back to the two tables. The first is {80} long and we were off by {2}. The second is {125} long and we were off by {2.5}. The absolute error says the second is worse, because it sees only how far off we were, and not that the second table is longer.
+= والطول مهم. سنتيمتران في قياس شارع لا يلاحظهما أحد، وسنتيمتران في قياس قلم خطأ كبير. فنسأل: كم أخطأنا في كل سنتيمتر واحد من الطول الحقيقي؟ نقسم الخطأ على الطول:
++ And length matters. Two centimeters on a street go unnoticed, but two centimeters on a pen is a big error. So we ask: how far off were we in each single centimeter of the true length? We divide the error by the length:
+= الطاولة
++ Table
+= الطول الحقيقي
++ True length
+= القسمة
++ Division
+= الأولى
++ First
+= الثانية
++ Second
+= أخطأنا 0.025 سنتيمتر في كل سنتيمتر من الطاولة الأولى، و0.02 في كل سنتيمتر من الثانية. فقياس الأولى هو الأسوأ، مع أن خطأه المطلق أصغر. ناتج هذه القسمة اسمه الخطأ النسبي:
++ We were off by {0.025} cm in every centimeter of the first table, and by {0.02} in every centimeter of the second. So the first measurement is the worse one, even though its absolute error is smaller. The result of this division is called the relative error:
+= Relative Error الخطأ النسبي
++ Relative Error
+= الخطأ النسبي
++ Relative error
+= لماذا وضعنا الخطين حول العدد الحقيقي؟
++ Why did we put bars around the true value?
+= حتى يبقى الناتج موجبًا إذا كان العدد الحقيقي سالبًا.
++ So that the result stays positive if the true value is negative.
+= قلم طوله الحقيقي 10 سنتيمترات، وقسناه فكان 8. كم الخطأ النسبي؟
++ The true length of a pen is {10} cm. We measured it and got {8} cm. What is the relative error?
+= الخطأ المطلق 2. اقسمه على العدد الحقيقي 10.
++ The absolute error is 2. Divide it by the true value 10.
+= صحيح. 2 ÷ 10 = 0.2، أي أننا أخطأنا 0.2 سنتيمتر في كل سنتيمتر من القلم.
++ Correct. 2 ÷ 10 = 0.2, so we were off by 0.2 cm in every centimeter of the pen.
+= قسمت على العدد التقريبي. نقسم على العدد الحقيقي.
++ You divided by the approximate value. We divide by the true value.
+= هذا هو الخطأ المطلق. بقي أن تقسمه على العدد الحقيقي.
++ This is the absolute error. You still have to divide it by the true value.
+= كيف نخبر صاحب الطاولة بمقدار الخطأ؟
++ How do we tell the owner of the table how big the error is?
+= صاحب الطاولة الأولى يسألنا: كم أخطأتم في قياسها؟ طولها 80 وابتعدنا عنه 2، فالجواب هو الخطأ النسبي 2 ÷ 80 = 0.025.
++ The owner of the first table asks us: how far off were you? The table is {80} long and we were off by {2}, so the answer is the relative error {2 ÷ 80 = 0.025}.
+= لكنه لن يعرف هل هذا كثير أم قليل. فمعناه أننا أخطأنا 0.025 سنتيمتر في كل سنتيمتر واحد، وهذا مقدار صغير لا يستطيع أن يتخيله.
++ But the owner cannot tell whether that is a lot or a little. It means we were off by {0.025} cm in every single centimeter, an amount too small to picture.
+= نجيبه إذن عن طول أكبر يعرفه: كم نخطئ في كل 100 سنتيمتر؟ نضرب في 100:
++ So we answer with a longer length they know: how far off are we in every {100} cm? We multiply by 100:
+= الخطأ في كل سنتيمتر
++ Error in each centimeter
+= الخطأ في كل 100 سنتيمتر
++ Error in each 100 cm
+= الآن يفهمنا: نخطئ سنتيمترين ونصفًا في كل 100 سنتيمتر. نكتبها 2.5%، واسمها الخطأ النسبي المئوي، Percentage Relative Error.
++ Now it makes sense: we are off by two and a half centimeters in every 100 cm. We write it {2.5%}, and it is called the Percentage Relative Error.
+= باب طوله الحقيقي 200 سنتيمتر، وأخطأنا في قياسه 8، فالخطأ النسبي 8 ÷ 200 = 0.04. كم الخطأ النسبي المئوي؟
++ The true length of a door is {200} cm, and our measurement is off by {8} cm, so the relative error is {8 ÷ 200 = 0.04}. What is the percentage relative error?
+= اضرب في 100.
++ Multiply by 100.
+= صحيح، 4%، أي أننا نخطئ 4 سنتيمترات في كل 100.
++ Correct, 4%. We are off by 4 cm in every 100.
+= ضربت في 10. اضرب في 100.
++ You multiplied by 10. Multiply by 100.
+= هذه أخطاء الطاولة الأولى الثلاثة. احسبها بهذا الترتيب دائمًا، لأن كل واحد منها يحتاج إلى الذي قبله:
++ These are the three errors of the first table. Always calculate them in this order, because each one needs the one before it:
+= قطعة معدن طولها الحقيقي 2.500 متر، وقسناها فكان طولها 2.465 متر. كم الخطأ النسبي المئوي؟
++ The true length of a piece of metal is {2.500} m. We measured it and got {2.465} m. What is the percentage relative error?
+= اطرح أولًا، ثم اقسم على 2.500، ثم اضرب في 100.
++ Subtract first, then divide by 2.500, then multiply by 100.
+= صحيح، 1.4%. الخطأ المطلق 0.035 متر، والخطأ النسبي 0.014. هذه القطعة في ملف المراجعة، صفحة 9.
++ Correct, 1.4%. The absolute error is 0.035 m and the relative error is 0.014. This piece of metal is in the review file, page 9.
+= هذا هو الخطأ المطلق. اقسمه على 2.500، ثم اضرب في 100.
++ This is the absolute error. Divide it by 2.500, then multiply by 100.
+= هذا هو الخطأ النسبي. بقي أن تضربه في 100.
++ This is the relative error. You still have to multiply it by 100.
+= ملف المراجعة، صفحة 10
++ Review file, page 10
+= The true mass of an object is 500 g. The first scale reads 498 g and the second reads 496 g. Which measurement is more accurate?
+~ الكتلة الحقيقية لجسم 500 غرام. قرأ الميزان الأول 498 غرامًا، وقرأ الثاني 496 غرامًا. أيّ القياسين أدق؟
+= الكتلة الحقيقية 500 غرام. قرأ الميزان الأول 498، وقرأ الثاني 496. حُلّ على ورقة، ثم اكتب نواتجك هنا:
++ Solve it on paper, then write your results here:
+~ حُلّ على ورقة، ثم اكتب نواتجك هنا:
+= اطرح 498 من 500.
++ Subtract 498 from 500.
+= اقسم الخطأ المطلق 2 على الكتلة الحقيقية 500.
++ Divide the absolute error 2 by the true mass 500.
+= اضرب الخطأ النسبي في 100.
++ Multiply the relative error by 100.
+= اطرح 496 من 500.
++ Subtract 496 from 500.
+= اقسم الخطأ المطلق 4 على الكتلة الحقيقية 500.
++ Divide the absolute error 4 by the true mass 500.
+= القراءة الأدق هي التي خطؤها النسبي أصغر.
++ The more accurate reading is the one with the smaller relative error.
+= ابدأ بالخطأ المطلق لكل ميزان، ثم اقسمه على 500.
++ Start with the absolute error of each scale, then divide it by 500.
+= صحيح. القراءة الأولى أدق، لأن خطأها المطلق وخطأها النسبي أصغر. وهكذا تكتب الحل في الامتحان:
++ Correct. The first reading is more accurate, because its absolute and relative errors are smaller. This is how to write it in the exam:
+# rounding
+= التقريب والقطع
++ Rounding and Chopping
+= اسمهما في الملزمة: Rounding, Chopping
++ Same names in the handout
+= 3 أعداد في المراجعة
++ 3 numbers in the review file
+= ملف المراجعة، صفحة 2
++ Review file, page 2
+= فيديو الشرح، 3 دقائق
++ Video lesson, 3 minutes
+= أظهرت الحاسبة 7.83624، والجواب المطلوب فيه منزلتان عشريتان فقط، أي رقمان بعد الفاصلة. أبسط ما نفعله أن نحذف ما زاد:
++ The calculator shows {7.83624}, and the answer should have only two decimal places, that is two digits after the decimal point. The simplest thing is to delete the rest:
+= نُبقيه
++ We keep it
+= نحذفه
++ We delete it
+= بقي 7.83. هذا الحذف المباشر اسمه القطع، Chopping أو Truncation، ونكتفي به عندما يطلبه السؤال.
++ This leaves {7.83}. Cutting the rest off like this is called Chopping, or Truncation, and we stop there when the question asks for it.
+= في سؤال آخر أظهرت الحاسبة 12.7486، والمطلوب القطع إلى ثلاث منازل عشرية. ماذا تكتب؟
++ In another question the calculator shows {12.7486}, and the answer must be chopped to three decimal places. What do you write?
+= أبقِ ثلاثة أرقام بعد الفاصلة، واحذف ما بعدها.
++ Keep three digits after the decimal point and delete the rest.
+= صحيح. حذفنا 6 ولم نغيّر الرقم 8.
++ Correct. We deleted the 6 and did not change the 8.
+= القطع لا يزيد شيئًا. احذف الرقم 6 فقط.
++ Chopping never adds anything. Just delete the digit 6.
+= هل يعطي القطع أقرب عدد؟
++ Does chopping give the closest number?
+= نعود إلى أول عدد أظهرته الحاسبة، 7.83624. كلما كان ما نكتبه أقرب إليه كان الخطأ أصغر. القطع أعطى 7.83، لكن بجانبه عدد آخر من منزلتين هو 7.84. أيّهما أقرب؟
++ Back to the first number the calculator showed, {7.83624}. The closer our written number is to it, the smaller the error. Chopping gave {7.83}, but next to it there is another number with two decimal places, {7.84}. Which one is closer?
+= العدد 7.83624 يقع بعد المنتصف، فهو أقرب إلى 7.84
++ The number 7.83624 is past the midpoint, so it is closer to 7.84
+= المنتصف 7.835
++ Midpoint 7.835
+= تجاوز عددنا المنتصف، فهو أقرب إلى 7.84. القطع أعطانا العدد الأبعد.
++ Our number is past the midpoint, so it is closer to {7.84}. Chopping gave us the farther one.
+= كيف نعرف الأقرب من غير رسم؟
++ How do we find the closest number without a drawing?
+= لن نرسم خطًا في كل سؤال. يكفي أول رقم سنحذفه، فهو يخبرنا هل تجاوز العدد المنتصف. غيّره هنا وراقب أقرب عدد:
++ We will not draw a line in every question. The first digit we delete is enough: it tells us whether the number passed the midpoint. Change it here and watch the closest number:
+= العدد
++ Number
+= أقرب عدد
++ closest number
+= منزلتان عشريتان
++ Two decimal places
+= من الرقم 5 فما فوق يصبح الأقرب 7.84.
++ From the digit 5 up, the closest number becomes 7.84.
+= إذا كان أول رقم محذوف 5 أو أكبر نزيد آخر رقم باقٍ واحدًا، وإذا كان أصغر من 5 نتركه كما هو. في 7.83624 أول رقم محذوف هو 6، فيصبح 7.83 بعد الزيادة 7.84. هذه الطريقة اسمها التقريب، Rounding.
++ If the first deleted digit is 5 or more, we add one to the last digit we keep. If it is less than 5, we leave it as it is. In {7.83624} the first deleted digit is {6}, so {7.83} goes up to {7.84}. This method is called Rounding.
+= لماذا تبدأ الزيادة من 5؟
++ Why do we start going up at 5?
+= لأن 7.835 يقع في المنتصف تمامًا. ما قبله أقرب إلى 7.83، وما بعده أقرب إلى 7.84. أما المنتصف نفسه فاتُّفق على أن نزيده.
++ Because 7.835 is exactly in the middle. Anything before it is closer to 7.83, and anything after it is closer to 7.84. For the middle itself, the agreed rule is to go up.
+= قطعنا 12.7486 إلى ثلاث منازل فصار 12.748. ماذا يصبح إذا قرّبناه بدل أن نقطعه؟
++ We chopped {12.7486} to three decimal places and got {12.748}. What does it become if we round it instead of chopping it?
+= آخر رقم باقٍ هو 8، وأول رقم محذوف هو 6.
++ The last digit we keep is 8, and the first deleted digit is 6.
+= صحيح. القطع أعطى 12.748، والتقريب أعطى 12.749.
++ Correct. Chopping gave 12.748, and rounding gave 12.749.
+= هذا هو القطع. في التقريب ننظر إلى أول رقم محذوف، وهو 6.
++ This is chopping. In rounding we look at the first deleted digit, which is 6.
+= وإذا كان الرقم الذي سنزيده 9؟
++ What if the digit we add to is 9?
+= في ملف المراجعة مثال وصفه الدكتور بأنه مهم: قرّب 9.9957 إلى منزلتين. نُبقي 9.99، وأول رقم محذوف هو 5، فيجب أن نزيد آخر رقم واحدًا. لكن آخر رقم هو 9، ولا يوجد رقم واحد أكبر منه نكتبه مكانه.
++ The review file has an example the professor marked as important: round {9.9957} to two decimal places. We keep {9.99}, and the first deleted digit is {5}, so we must add one to the last digit. But the last digit is 9, and there is no bigger single digit to write in its place.
+= لذلك نجمع. الواحد في المنزلة الثانية قيمته 0.01:
++ So we add. One unit in the second decimal place is worth {0.01}:
+= صارت التسعة عشرة، فانتقل الواحد إلى الرقم الذي على يسارها، وحدث ذلك مرتين. ونكتب 10.00 مع الصفرين، لأن المطلوب منزلتان.
++ The nine became ten, so the one carried over to the digit on its left, and this happened twice. We write {10.00} with both zeros, because two decimal places are required.
+= الحالة نفسها في عدد آخر: قرّب 4.998 إلى منزلتين عشريتين.
++ The same case with another number: round {4.998} to two decimal places.
+= أول رقم محذوف هو 8، فأضف 0.01 إلى 4.99.
++ The first deleted digit is 8, so add 0.01 to 4.99.
+= صحيح. اكتبه 5.00 مع الصفرين.
++ Correct. Write it as 5.00, with both zeros.
+= أول رقم محذوف هو 8، فيجب أن نزيد.
++ The first deleted digit is 8, so we must go up.
+= هذه الأعداد الثلاثة التي مرّت بنا، بالطريقتين كما في ملف المراجعة:
++ These are the three numbers we met, done both ways as in the review file:
+= قرّب 5.4321 إلى منزلتين عشريتين.
++ Round {5.4321} to two decimal places.
+= أول رقم محذوف هو 2. هل يصل إلى 5؟
++ The first deleted digit is 2. Does it reach 5?
+= صحيح. الرقم 2 أصغر من 5، فبقي آخر رقم كما هو. والقطع يعطي هنا الجواب نفسه.
++ Correct. The digit 2 is less than 5, so the last digit stayed as it is. Chopping gives the same answer here.
+= المحاضرة الأولى، صفحة 6
++ Lecture 1, page 6
+= Write each number with the required decimal places, once by rounding and once by chopping.
+~ اكتب كل عدد بعدد المنازل العشرية المطلوب، مرة بالتقريب ومرة بالقطع.
+= ثلاثة أعداد من المحاضرة الأولى، في جدول يشبه جدول ملف المراجعة:
++ Three numbers from Lecture 1, in a table like the one in the review file:
+= أول رقم محذوف هو 5، فنزيد آخر رقم باقٍ واحدًا.
++ The first deleted digit is 5, so add one to the last digit we keep.
+= القطع لا ينظر إلى الرقم المحذوف. احذف فقط.
++ Chopping does not look at the deleted digit. Just delete.
+= أول رقم محذوف هو 8، فنزيد 6 واحدًا.
++ The first deleted digit is 8, so add one to the 6.
+= احذف 85 فقط، ولا تزد شيئًا.
++ Just delete 85, and add nothing.
+= أول رقم محذوف هو 9، فأضف 0.01 إلى 2.99.
++ The first deleted digit is 9, so add 0.01 to 2.99.
+= احذف آخر رقم فقط، ولا تزد شيئًا.
++ Just delete the last digit, and add nothing.
+= في التقريب انظر إلى أول رقم محذوف، وفي القطع احذف ولا تنظر.
++ In rounding, look at the first deleted digit. In chopping, delete without looking.
+= صحيح. اكتب الجواب الأخير في الامتحان 3.00 مع الصفرين، لأن المطلوب منزلتان.
++ Correct. In the exam write the last answer as 3.00 with both zeros, because two decimal places are required.
+# scientific
+= الصيغة العلمية
++ Scientific Notation
+= اسمها في الملزمة: Scientific Notation
++ Same name in the handout
+= 9 أعداد في المراجعة
++ 9 numbers in the review file
+= ملف المراجعة، صفحة 3
++ Review file, page 3
+= فيديو الشرح، 8 دقائق
++ Video lesson, 8 minutes
+= حجم ملف في حاسوبك 725000 بايت. في الأعداد الطويلة يسهل أن ننسى صفرًا، فنريد كتابة أقصر لا تغيّر القيمة.
++ A file on your computer is {725000} bytes. In long numbers it is easy to forget a zero, so we want a shorter way to write them that does not change the value.
+= الفاصلة هنا في آخر العدد، وإن لم نكتبها. نحرّكها إلى اليسار. كل حركة تصغّر العدد 10 مرات، فنعوّضها بالضرب في 10:
++ The decimal point is at the end of the number here, even though we do not write it. We move it to the left. Each move makes the number 10 times smaller, so we make up for it by multiplying by 10:
+= حركة واحدة
++ One move
+= 3 حركات
++ 3 moves
+= 5 حركات
++ 5 moves
+= أكمل: 725000 = 72.5 × 10n. كم n؟
++ Complete: {725000 = 72.5 × 10<sup>n</sup>}. What is {n}?
+= عدّ حركات الفاصلة من 725000 إلى 72.5.
++ Count the moves of the decimal point from 725000 to 72.5.
+= صحيح. وهذه كتابة أخرى للعدد نفسه.
++ Correct. This is another way to write the same number.
+= خمس حركات توصلك إلى 7.25. عدّ حتى 72.5 فقط.
++ Five moves take you to 7.25. Count only up to 72.5.
+= أيّ كتابة نعتمد؟
++ Which form do we use?
+= صار للعدد الواحد كتابات كثيرة، فإذا اختار كل طالب واحدة صعبت مقارنة الأجوبة. لذلك اتُّفق على الكتابة التي يبقى فيها رقم واحد قبل الفاصلة، وليس صفرًا. حرّك الفاصلة حتى تصل إليها:
++ The same number now has many forms, and if every student picks a different one, answers are hard to compare. So the agreed form keeps one digit before the decimal point, and that digit is not zero. Move the point until you reach it:
+= العدد بعد الحركات
++ Number after the moves
+= عدد الحركات
++ Number of moves
+= بعد 5 حركات بقي رقم واحد قبل الفاصلة.
++ After 5 moves, one digit is left before the decimal point.
+= وصلنا إلى 7.25 × 105. اسم هذه الكتابة الصيغة العلمية:
++ We reached {7.25 × 10<sup>5</sup>}. This form is called scientific notation:
+= Scientific Notation الصيغة العلمية
++ Scientific Notation
+= من 1 إلى أقل من 10
++ From 1 to less than 10
+= n عدد حركات الفاصلة
++ n is the number of moves
+= تبعد الشمس عن الأرض 150000000 كيلومتر تقريبًا، أي 1.5 × 10n. كم n؟
++ The Sun is about {150000000} kilometers from the Earth, that is {1.5 × 10<sup>n</sup>}. What is {n}?
+= ضع الفاصلة بعد الرقم 1، ثم عدّ كل الأرقام التي بعدها.
++ Put the decimal point after the digit 1, then count all the digits after it.
+= صحيح. ثماني حركات إلى اليسار.
++ Correct. Eight moves to the left.
+= عددت الأصفار فقط، والرقم 5 يأتي بعد الفاصلة أيضًا.
++ You counted only the zeros. The digit 5 also comes after the decimal point.
+= وإذا كان العدد أصغر من 1؟
++ What if the number is smaller than 1?
+= وصلت رسالة في الشبكة خلال 0.000456 ثانية. نريد الكتابة نفسها، أي رقمًا واحدًا قبل الفاصلة. لكن تحريك الفاصلة إلى اليسار يزيد الأصفار هنا، فيبعدنا عن المطلوب.
++ A message crossed the network in {0.000456} seconds. We want the same form, one digit before the decimal point. But moving the point to the left adds more zeros here, which takes us further away.
+= نحرّكها إذن إلى اليمين حتى تتجاوز أول رقم ليس صفرًا، فنصل إلى 4.56 بعد 4 حركات.
++ So we move it to the right until it passes the first digit that is not zero. We reach {4.56} after 4 moves.
+= كل حركة إلى اليمين كبّرت العدد 10 مرات، فنعوّضها بالقسمة على 10. والقسمة تُكتب بأس سالب:
++ Each move to the right made the number 10 times bigger, so we make up for it by dividing by 10. We write the division as a negative exponent:
+= وصلت رسالة أخرى خلال 0.00308 ثانية، أي 3.08 × 10n. كم n؟
++ Another message arrived in {0.00308} seconds, that is {3.08 × 10<sup>n</sup>}. What is {n}?
+= عدّ حركات الفاصلة من 0.00308 إلى 3.08، ثم حدّد الإشارة: هل العدد كبير أم أصغر من 1؟
++ Count the moves from 0.00308 to 3.08, then decide the sign: is the number large, or smaller than 1?
+= صحيح. ثلاث حركات إلى اليمين، والعدد أصغر من 1، فالأس سالب.
++ Correct. Three moves to the right, and the number is smaller than 1, so the exponent is negative.
+= عدد الحركات صحيح، لكن العدد أصغر من 1، فالأس سالب.
++ The number of moves is right, but the number is smaller than 1, so the exponent is negative.
+= حركتان توصلانك إلى 0.308. تجاوز الرقم 3 أيضًا.
++ Two moves take you to 0.308. Pass the digit 3 as well.
+= هذان هما المثالان، الملف والرسالة، جنبًا إلى جنب:
++ Here are the two examples, the file and the message, side by side:
+= اتجاه الفاصلة
++ Direction of the point
+= إشارة الأس
++ Sign of the exponent
+= المثال
++ Example
+= كبير
++ Large
+= إلى اليسار
++ To the left
+= موجبة
++ Positive
+= أصغر من 1
++ Smaller than 1
+= إلى اليمين
++ To the right
+= سالبة
++ Negative
+= ما الصيغة العلمية للعدد 0.00725؟
++ What is {0.00725} in scientific notation?
+= القيمة صحيحة، لكن قبل الفاصلة رقمان: 72. الشرط رقم واحد فقط.
++ The value is right, but there are two digits before the decimal point: 72. Only one digit is allowed.
+= هذه تساوي 7250. العدد أصغر من 1، فالأس سالب.
++ This equals 7250. The number is smaller than 1, so the exponent is negative.
+= انظر إلى الأمرين: كم رقمًا قبل الفاصلة، وما إشارة الأس؟
++ Check two things: how many digits are before the decimal point, and what is the sign of the exponent?
+= صحيح. رقم واحد قبل الفاصلة، وثلاث حركات إلى اليمين.
++ Correct. One digit before the decimal point, and three moves to the right.
+= Write each number in scientific notation, N = a × 10n.
+~ اكتب كل عدد بالصيغة العلمية {N = a × 10<sup>n</sup>}.
+= ضع الفاصلة بعد الرقم 8.
++ Put the decimal point after the 8.
+= عدّ الحركات من آخر العدد حتى الموضع الذي بعد 8.
++ Count the moves from the end of the number to the place after the 8.
+= أول رقم ليس صفرًا هو 7، فضع الفاصلة بعده.
++ The first digit that is not zero is 7, so put the point after it.
+= أربع حركات إلى اليمين، والعدد أصغر من 1.
++ Four moves to the right, and the number is smaller than 1.
+= أول رقم ليس صفرًا هو 5، فضع الفاصلة بعده.
++ The first digit that is not zero is 5, so put the point after it.
+= ثلاث حركات إلى اليمين، والعدد أصغر من 1.
++ Three moves to the right, and the number is smaller than 1.
+= ضع الفاصلة بعد أول رقم ليس صفرًا، ثم عدّ الحركات.
++ Put the decimal point after the first digit that is not zero, then count the moves.
+= صحيح. العدد الكبير أسّه موجب، والعددان الأصغر من 1 أسّهما سالب.
++ Correct. The large number has a positive exponent, and the two numbers smaller than 1 have negative exponents.
+# derivative
+= الدوال والمتسلسلات
++ Functions and series
+= الدالة والمشتقة
++ Function and Derivative
+= اسمهما في الملزمة: Function, Derivative
++ Same names in the handout
+= أساس تايلور ونيوتن
++ the basis for Taylor and Newton
+= فيديو الشرح، أول 6 دقائق
++ Video lesson, the first 6 minutes
+= سيارة تسير بعيدًا عن بيتنا. بعد ثانيتين كانت المسافة بينهما 4 أمتار، وبعد ثلاث ثوانٍ 9 أمتار. القاعدة واضحة: نضرب الوقت في نفسه.
++ A car is driving away from our house. After two seconds it was {4} meters away, and after three seconds {9} meters. The rule is clear: multiply the time by itself.
+= بهذه القاعدة نعرف المسافة في أي وقت، من غير أن نقيسها. قاعدة كهذه، تأخذ عددًا وتعطي ناتجًا، اسمها دالة، Function. العدد الداخل x هو الوقت، والناتج f(x) هو المسافة:
++ With this rule we know the distance at any time without measuring it. A rule like this, which takes a number and gives a result, is called a Function. The number that goes in, {x}, is the time, and the result, {f(x)}, is the distance:
+= القاعدة
++ The rule
+= نضع 3 مكان x
++ put 3 in place of x
+= الناتج عند 3
++ The result at 3
+= هل f(3) تعني f مضروبة في 3؟
++ Does f(3) mean f multiplied by 3?
+= لا. القوسان يحددان العدد الداخل إلى الدالة.
++ No. The parentheses show the number that goes into the function.
+= قاعدة المسافة f(x) = x2. كم المسافة بعد 5 ثوانٍ، أي f(5)؟
++ The distance rule is {f(x) = x<sup>2</sup>}. What is the distance after {5} seconds, that is {f(5)}?
+= ضع 5 مكان x: 5 × 5.
++ Put 5 in place of x: 5 × 5.
+= صحيح، 25 مترًا.
++ Correct, 25 meters.
+= x² تعني 5 × 5، لا 5 × 2.
++ x² means 5 × 5, not 5 × 2.
+= كم سرعة السيارة عند الثانية 3؟
++ How fast is the car at second 3?
+= عرفنا مكان السيارة في كل وقت، ونريد الآن سرعتها عند الثانية 3. السرعة هي المسافة المقطوعة مقسومة على الوقت.
++ We know where the car is at every moment. Now we want its speed at second {3}. Speed is the distance covered divided by the time.
+= عند الثانية 3 كانت المسافة 32 = 9، وعند الثانية 4 أصبحت 42 = 16:
++ At second 3 the distance was {3<sup>2</sup> = 9}, and at second 4 it became {4<sup>2</sup> = 16}:
+= المسافة المقطوعة
++ Distance covered
+= الوقت
++ Time
+= أمتار في الثانية
++ Meters per second
+= لكن السيارة كانت تُسرع طوال هذه الثانية. العدد 7 متوسط سرعتها بين 3 و4، ونحن نريد سرعتها عند 3 وحدها.
++ But the car was speeding up during this whole second. The number {7} is its average speed between 3 and 4, and we want its speed at 3 alone.
+= نقصّر الوقت، فلا تجد السرعة وقتًا لتتغير. بعد 0.1 ثانية تصبح المسافة 3.12 = 9.61، فتكون السيارة قد قطعت 9.61 − 9 = 0.61، وسرعتها 0.61 ÷ 0.1 = 6.1. ونعيد الحساب بأوقات أقصر:
++ We shorten the time, so the speed has no time to change. After {0.1} seconds the distance is {3.1<sup>2</sup> = 9.61}, so the car covered {9.61 − 9 = 0.61}, and its speed is {0.61 ÷ 0.1 = 6.1}. We repeat the calculation with shorter times:
+= السرعة
++ Speed
+= كلما قصر الوقت اقتربت السرعة من 6. فسرعة السيارة عند الثانية 3 هي 6 أمتار في الثانية. اسم هذه السرعة المشتقة، Derivative، ونكتبها f′(3) = 6.
++ The shorter the time, the closer the speed gets to {6}. So the speed of the car at second 3 is 6 meters per second. This speed is called the Derivative, and we write it {f′(3) = 6}.
+= أعدنا الجدول نفسه عند الثانية 5، فخرجت السرعة 10.1 ثم 10.01 ثم 10.001. كم سرعة السيارة عند 5؟
++ We made the same table at second {5}, and the speed came out {10.1}, then {10.01}, then {10.001}. What is the speed of the car at 5?
+= إلى أيّ عدد تقترب هذه النواتج؟
++ Which number are these results getting closer to?
+= صحيح. ونكتبها f′(5) = 10.
++ Correct. We write it f′(5) = 10.
+= هل نعيد هذا الجدول لكل ثانية؟
++ Do we repeat this table for every second?
+= حسبنا السرعة عند 3 بجدول، وعند 5 بجدول آخر. هذا عمل طويل، ونريد قاعدة تعطينا السرعة في أي ثانية مباشرة.
++ We found the speed at 3 with one table and at 5 with another. This is long work, and we want a rule that gives the speed at any second directly.
+= نكتب الحساب نفسه بالحروف. مكان الثانية 3 نكتب x، ومكان الوقت القصير 0.1 نكتب h:
++ We write the same calculation with letters. In place of second 3 we write {x}, and in place of the short time 0.1 we write {h}:
+= المسافة المقطوعة خلال الوقت h
++ The distance covered during the time h
+= افتح القوس (x + h)².
++ Expand (x + h)².
+= مربع مجموع عددين
++ The square of a sum of two numbers
+= أيّ جزأين يحذف أحدهما الآخر؟
++ Which two parts cancel each other?
+= حذفنا x² مع −x²
++ We canceled x² with −x²
+= نريد السرعة. على ماذا نقسم؟
++ We want the speed. What do we divide by?
+= قسمنا على الوقت
++ We divided by the time
+= الوقت h يقصر حتى يقترب من الصفر. ماذا يبقى؟
++ The time h shrinks until it is almost zero. What is left?
+= هذه مشتقة x²، وعند 3 تساوي 6 كما في الجدول
++ This is the derivative of x², and at 3 it equals 6, as in the table
+= مشتقة المسافة f′(x) = 2x. كم سرعة السيارة عند الثانية 7؟
++ The derivative of the distance is {f′(x) = 2x}. What is the speed of the car at second {7}?
+= ضع 7 مكان x في المشتقة.
++ Put 7 in place of x in the derivative.
+= صحيح. 2 × 7 = 14، من غير أي جدول.
++ Correct. 2 × 7 = 14, without any table.
+= هذه هي المسافة عند 7. ضع 7 في المشتقة، لا في الدالة.
++ This is the distance at 7. Put 7 in the derivative, not in the function.
+= وماذا عن x3 والقوى الأخرى؟
++ What about x<sup>3</sup> and the other powers?
+= قاعدة السيارة كانت x2، لكن أسئلة الامتحان فيها x3 وx4 وأكبر. إعادة الخطوات السابقة لكل واحدة تأخذ وقتًا، فنضع نواتجها جنبًا إلى جنب ونبحث عن طريق أقصر:
++ The rule of the car was {x<sup>2</sup>}, but exam questions have {x<sup>3</sup>}, {x<sup>4</sup>} and higher. Repeating the previous steps for each one takes time, so we put their results side by side and look for a shorter way:
+= انظر إلى الأس في كل عمود: ينزل أمام x، ثم ينقص واحدًا. هذه قاعدة تغنينا عن الخطوات كلها:
++ Look at the exponent in each column: it comes down in front of x, then it goes down by one. This rule saves us all the steps:
+= Power Rule قاعدة القوة
++ Power Rule
+= الدالة
++ Function
+= نشتق
++ differentiate
+= المشتقة
++ Derivative
+= مشتقة x6 هي 6x مرفوعة إلى أس جديد. كم هذا الأس؟
++ The derivative of {x<sup>6</sup>} is {6x} raised to a new exponent. What is this exponent?
+= أنقص الأس 6 واحدًا.
++ Subtract one from the exponent 6.
+= صحيح. المشتقة 6x⁵.
++ Correct. The derivative is 6x⁵.
+= الأس نزل أمام x، ثم ينقص واحدًا.
++ The exponent came down in front of x, and then it goes down by one.
+= وإذا كانت الدالة أطول؟
++ What if the function is longer?
+= هذه دالة من ملف المراجعة: f(x) = x4 + 2x3 + 3x2 + 4x + 5. فيها خمسة أجزاء، والقاعدة السابقة تشتق جزءًا واحدًا.
++ This function is from the review file: {f(x) = x<sup>4</sup> + 2x<sup>3</sup> + 3x<sup>2</sup> + 4x + 5}. It has five parts, and the previous rule differentiates only one part.
+= نشتق كل جزء وحده، ثم نجمع النواتج. والجزء الذي تفصله عن غيره علامة جمع أو طرح اسمه حد:
++ We differentiate each part alone, then add the results. A part separated from the others by a plus or minus sign is called a term:
+= العدد المضروب يبقى، ونضربه في الأس: من 2x3 جاء 6x2. و4x تصبح 4: ينزل الأس 1 وينقص إلى 0، والقوة x0 تساوي 1. أما 5 فعدد ثابت لا يتغير، فسرعة تغيّره صفر.
++ The number in front stays, and we multiply it by the exponent: {2x<sup>3</sup>} gives {6x<sup>2</sup>}. {4x} becomes {4}: the exponent 1 comes down and drops to 0, and the power {x<sup>0</sup>} equals 1. As for {5}, it is a constant that does not change, so its rate of change is zero.
+= ما مشتقة 3x2 + 7x + 4؟
++ What is the derivative of {3x<sup>2</sup> + 7x + 4}?
+= العدد 4 ثابت لا يتغير، فمشتقته صفر ولا يظهر.
++ The number 4 is a constant that does not change, so its derivative is zero and it does not appear.
+= اضرب العدد 3 في الأس 2 قبل أن تنقص الأس.
++ Multiply the number 3 by the exponent 2 before you lower the exponent.
+= اشتق كل حد وحده: 3x² ثم 7x ثم 4.
++ Differentiate each term alone: 3x², then 7x, then 4.
+= صحيح. 3x² أصبحت 6x، و7x أصبحت 7، واختفت 4.
++ Correct. 3x² became 6x, 7x became 7, and 4 disappeared.
+= السرعة نفسها تتغير، فكم تزيد؟
++ The speed itself changes, so how fast does it grow?
+= نعود إلى السيارة. سرعتها 2x: كانت 6 عند الثانية 3، وصارت 10 عند الثانية 5. نريد أن نعرف كم تزيد كل ثانية.
++ Back to the car. Its speed is {2x}: it was 6 at second 3, and it became 10 at second 5. We want to know how much it grows each second.
+= السرعة نفسها دالة، فنشتقها: مشتقة 2x هي 2، أي أن السرعة تزيد 2 كل ثانية. اشتققنا مرتين، لذلك نسميها المشتقة الثانية. وإذا اشتققنا مرة أخرى حصلنا على الثالثة، وسنحتاج إليهما في الدرس التالي.
++ The speed is itself a function, so we differentiate it: the derivative of {2x} is {2}, so the speed grows by 2 every second. We differentiated twice, so we call it the second derivative. Differentiate once more and we get the third. We will need both in the next lesson.
+= وهذه المشتقات الثلاث لدالة ملف المراجعة:
++ And these are the three derivatives of the function from the review file:
+= المشتقة الأولى
++ First derivative
+= المشتقة الثانية
++ Second derivative
+= المشتقة الثالثة
++ Third derivative
+= المشتقة الأولى لدالة هي f′(x) = 6x2 + 4x، والثانية f″(x) = 12x + ?. ما العدد الناقص؟
++ The first derivative of a function is {f′(x) = 6x<sup>2</sup> + 4x}, and the second is {f″(x) = 12x + ?}. What is the missing number?
+= اشتق 4x وحدها.
++ Differentiate 4x alone.
+= صحيح. f″(x) = 12x + 4.
++ Correct. f″(x) = 12x + 4.
+= المطلوب f′(2)، فمتى نضع العدد 2؟
++ We need f′(2), so when do we put in the 2?
+= نبقى مع دالة ملف المراجعة f(x) = x4 + 2x3 + 3x2 + 4x + 5، ونريد سرعة تغيّرها عند العدد 2.
++ We stay with the function from the review file, {f(x) = x<sup>4</sup> + 2x<sup>3</sup> + 3x<sup>2</sup> + 4x + 5}, and we want its rate of change at {2}.
+= إذا وضعنا 2 في الدالة أولًا خرج 16 + 16 + 12 + 8 + 5 = 57. هذا عدد ثابت، ومشتقة العدد الثابت صفر، فيضيع كل شيء.
++ If we put 2 into the function first, we get {16 + 16 + 12 + 8 + 5 = 57}. That is a constant, and the derivative of a constant is zero, so everything is lost.
+= نعكس الترتيب: نشتق أولًا، ثم نضع 2 في المشتقة:
++ We reverse the order: differentiate first, then put 2 into the derivative:
+= وضعنا 2 مكان كل x في المشتقة
++ We put 2 in place of every x in the derivative
+= القوى أولًا، ثم الضرب، ثم الجمع
++ Powers first, then multiplication, then addition
+= f(x) = x3 − x − 2. كم f′(2)؟
++ {f(x) = x<sup>3</sup> − x − 2}. What is {f′(2)}?
+= المشتقة 3x² − 1. ضع 2 مكان x.
++ The derivative is 3x² − 1. Put 2 in place of x.
+= صحيح. 3 × 4 − 1 = 11.
++ Correct. 3 × 4 − 1 = 11.
+= هذا هو f(2). اشتق أولًا، ثم ضع 2.
++ This is f(2). Differentiate first, then put in 2.
+= نسيت مشتقة −x، وهي −1.
++ You forgot the derivative of −x, which is −1.
+= وإذا كان العدد سالبًا؟
++ What if the number is negative?
+= قد يطلب السؤال f(−2). إذا نسينا الإشارة خرج جواب خاطئ، فنضع (−2) بين قوسين مكان كل x.
++ A question may ask for {f(−2)}. If we forget the sign, the answer comes out wrong, so we put {(−2)} in parentheses in place of every x.
+= وانتبه إلى الأس: ضرب −2 في نفسها مرتين يعطي عددًا موجبًا، وثلاث مرات يعطي عددًا سالبًا:
++ Watch the exponent too: two factors of {−2} give a positive number, and three factors give a negative number:
+= الأس زوجي
++ Even exponent
+= الأس فردي
++ Odd exponent
+= f(x) = 2x3 − 3x2 + 4x − 1. كم f(−2)؟
++ {f(x) = 2x<sup>3</sup> − 3x<sup>2</sup> + 4x − 1}. What is {f(−2)}?
+= احسب كل حد وحده: 2 في −8، ثم −3 في 4، ثم 4 في −2، ثم −1.
++ Calculate each term alone: 2 times −8, then −3 times 4, then 4 times −2, then −1.
+= مجموعها
++ Their sum
+= صحيح. −16 − 12 − 8 − 1 = −37. هذا السؤال في ملف المراجعة، صفحة 10.
++ Correct. −16 − 12 − 8 − 1 = −37. This question is in the review file, page 10.
+= If f(x) = 3x5 − 2x4 + x2, find the first, second, and third derivatives.
+~ إذا كان {f(x) = 3x<sup>5</sup> − 2x<sup>4</sup> + x<sup>2</sup>} فجد المشتقة الأولى والثانية والثالثة.
+= اشتق على ورقة، ثم اكتب الأعداد الناقصة:
++ Differentiate on paper, then write the missing numbers:
+= اضرب 3 في الأس 5.
++ Multiply 3 by the exponent 5.
+= اضرب 2 في الأس 4.
++ Multiply 2 by the exponent 4.
+= انزل الأس 2 أمام x.
++ Bring the exponent 2 down in front of x.
+= اضرب 15 في الأس 4.
++ Multiply 15 by the exponent 4.
+= اضرب 8 في الأس 3.
++ Multiply 8 by the exponent 3.
+= مشتقة 2x هي العدد المضروب في x.
++ The derivative of 2x is the number in front of x.
+= اضرب 60 في الأس 3.
++ Multiply 60 by the exponent 3.
+= اضرب 24 في الأس 2.
++ Multiply 24 by the exponent 2.
+= اضرب العدد الموجود أمام x في الأس، ثم أنقص الأس واحدًا.
++ Multiply the number in front of x by the exponent, then lower the exponent by one.
+= صحيح. وفي المشتقة الثالثة اختفى الحد الأخير، لأن 2 عدد ثابت ومشتقته صفر.
++ Correct. In the third derivative the last term disappeared, because 2 is a constant and its derivative is zero.
+# taylor
+= متسلسلة تايلور
++ Taylor Series
+= اسمها في الملزمة: Taylor Series
++ Same name in the handout
+= مثالان في المراجعة
++ two examples in the review file
+= ملف المراجعة، صفحة 5
++ Review file, page 5
+= فيديو الشرح من الدقيقة 6، مدته 20 دقيقة
++ Video lesson from minute 6, 20 minutes long
+= سيارة سباق انطلقت من أمامنا. بعد ثانية واحدة كانت المسافة بيننا وبينها 5 أمتار، وكانت سرعتها في تلك اللحظة 8 أمتار في الثانية.
++ A race car took off in front of us. After one second it was {5} meters away from us, and its speed at that moment was {8} meters per second.
+= المسافة عند 1 f(1)
++ Distance at 1<br>f(1)
+= السرعة عند 1 f′(1)
++ Speed at 1<br>f′(1)
+= لا نعرف قاعدة هذه السيارة، ولا نعرف عنها إلا ما قسناه عند الثانية 1. ومع ذلك نريد أن نعرف أين تكون بعد 1.1 ثانية.
++ We do not know the rule of this car. We only know what we measured at second 1. Even so, we want to know where it is after {1.1} seconds.
+= من 1 إلى 1.1 مضى 0.1 ثانية. نضرب السرعة في هذا الوقت فنعرف كم قطعت، ثم نضيف ذلك إلى 5:
++ From 1 to 1.1, {0.1} seconds have passed. We multiply the speed by this time to find how far it went, then add that to 5:
+= المسافة عند 1
++ Distance at 1
+= الوقت الذي مضى
++ Time that passed
+= ثم قسنا المسافة فكانت 5.851. الفرق نحو خمسة سنتيمترات فقط.
++ Then we measured the distance and got {5.851}. The difference is only about five centimeters.
+= عند الثانية 1 كانت المسافة 5 أمتار والسرعة 8. كم تصبح المسافة عند الثانية 2 بالحساب نفسه؟
++ At second 1 the distance was {5} meters and the speed was {8}. What is the distance at second {2}, using the same calculation?
+= مضت ثانية كاملة. اضرب السرعة في 1، ثم أضف الناتج إلى 5.
++ A full second has passed. Multiply the speed by 1, then add the result to 5.
+= هذا ما يعطيه الحساب: 5 + 8 × 1 = 13. لكننا قسنا المسافة فكانت 19 مترًا.
++ This is what the calculation gives: 5 + 8 × 1 = 13. But we measured the distance, and it was 19 meters.
+= مضت ثانية واحدة فقط، من 1 إلى 2. اضرب 8 في 1.
++ Only one second passed, from 1 to 2. Multiply 8 by 1.
+= حسبنا 13 والقياس 19، فأين ذهبت الأمتار الستة؟
++ We calculated 13 and measured 19. Where did the six meters go?
+= حسبنا كأن السرعة بقيت 8 طوال الوقت، والسيارة كانت تُسرع. في 0.1 ثانية لم تزد سرعتها إلا قليلًا، وفي ثانية كاملة زادت كثيرًا.
++ We calculated as if the speed stayed {8} the whole time, but the car was speeding up. In {0.1} seconds its speed grew only a little, and in a full second it grew a lot.
+= فنحتاج إلى عدد ثالث عند الثانية 1: كم تزيد السرعة كل ثانية؟ هذه هي المشتقة الثانية، وقسناها فكانت f″(1) = 10.
++ So we need a third number at second 1: how much does the speed grow each second? This is the second derivative, and we measured it: {f″(1) = 10}.
+= عند الثانية 1 لم تبدأ الزيادة بعد، وعند الثانية 2 بلغت 10. فهي في المتوسط 10 ÷ 2 = 5، وبها تقطع السيارة 5 أمتار إضافية خلال هذه الثانية:
++ At second 1 the growth had not started yet, and at second 2 it reached 10. On average it is {10 ÷ 2 = 5}, and it carries the car 5 extra meters during this second:
+= نصف المشتقة الثانية
++ Half the second derivative
+= وصلنا إلى 18، والقياس 19. بقي متر واحد.
++ We reached 18, and the measurement is 19. One meter is left.
+= والمتر الأخير؟
++ And the last meter?
+= حتى الزيادة التي حسبناها لم تبقَ ثابتة. كانت 10 عند الثانية 1، ثم أخذت تكبر. كم تكبر كل ثانية؟ هذه هي المشتقة الثالثة، وقسناها فكانت f‴(1) = 6.
++ Even the growth we calculated did not stay the same. It was 10 at second 1, then it kept rising. How much does it rise each second? This is the third derivative, and we measured it: {f‴(1) = 6}.
+= المشتقة الثانية 10 قسمناها على 2. والمشتقة الثالثة 6، وبقي علينا متر واحد. على أيّ عدد نقسم 6 حتى تعطينا هذا المتر؟
++ We divided the second derivative {10} by {2}. The third derivative is {6}, and one meter is still missing. What do we divide 6 by to get this one meter?
+= أيّ عدد نقسم عليه 6 ليكون الناتج 1؟
++ What do we divide 6 by so that the result is 1?
+= صحيح. 6 ÷ 6 = 1، و18 + 1 = 19، وهو القياس نفسه.
++ Correct. 6 ÷ 6 = 1, and 18 + 1 = 19, exactly the measurement.
+= 6 ÷ 2 = 3، ونحن نحتاج إلى متر واحد فقط.
++ 6 ÷ 2 = 3, and we need only one meter.
+= 6 ÷ 3 = 2، ونحن نحتاج إلى متر واحد فقط.
++ 6 ÷ 3 = 2, and we need only one meter.
+= وصلنا إلى 19 من أربعة أعداد عرفناها كلها عند الثانية 1: 5 ثم 8 ثم 10 ثم 6. بدأنا من المسافة، ثم أضفنا إليها ما ينقصها جزءًا بعد جزء. هذا الجمع اسمه متسلسلة تايلور، وكل جزء فيه اسمه حد.
++ We reached 19 from four numbers we knew at second 1: {5}, then {8}, then {10}, then {6}. We started from the distance, then added what it was missing, one part after another. This sum is called the Taylor series, and each part in it is called a term.
+= المسافة الحقيقية 19 عند الثانية 2، وتقريباتها 5 ثم 13 ثم 18، وكل حد يقرب الخط منها
++ The true distance is 19 at second 2, and its approximations are 5, then 13, then 18. Each term brings the line closer to it
+= الثانية 1
++ Second 1
+= الحقيقية 19
++ True 19
+= ثلاثة حدود 18
++ Three terms 18
+= حدّان 13
++ Two terms 13
+= حد واحد 5
++ One term 5
+= الثانية 2
++ Second 2
+= كلما أضفنا حدًا اقترب الخط من المسافة الحقيقية.
++ The more terms we add, the closer the line gets to the true distance.
+= وإذا مضى أقل من ثانية؟
++ What if less than a second passed?
+= نعود إلى أول حساب. بعد 1.1 ثانية حصلنا على 5.8، والقياس 5.851. صار عندنا الآن حدان جديدان: 10 ÷ 2 = 5 و6 ÷ 6 = 1. لكنهما لثانية كاملة، وهنا مضى 0.1 فقط، فإضافتهما كاملين تعطي عددًا أكبر بكثير من القياس.
++ Back to the first calculation. After {1.1} seconds we got {5.8}, and the measurement is {5.851}. Now we have two new terms: {10 ÷ 2 = 5} and {6 ÷ 6 = 1}. But they are for a full second, and here only {0.1} passed, so adding them in full gives a number much bigger than the measurement.
+= نصغّرهما بحسب الوقت. زيادة السرعة تحتاج إلى وقت حتى تتكوّن، ثم إلى وقت حتى تصبح مسافة، فنضرب حدها في 0.1 مرتين. والحد الذي بعدها نضربه ثلاث مرات:
++ We shrink them to fit the time. The growth in speed needs time to build up, then time to turn into distance, so we multiply its term by {0.1} twice. The term after it we multiply three times:
+= الحد
++ Term
+= قيمته
++ Value
+= المجموع
++ Sum
+= وهذا هو القياس نفسه، 5.851.
++ And this is exactly the measurement, {5.851}.
+= نريد المسافة بعد 1.2 ثانية، فالوقت الذي مضى 0.2. اجمع الحدود الأربعة: 5 + 8 × 0.2 + 5 × 0.22 + 1 × 0.23
++ We want the distance after {1.2} seconds, so the time that passed is {0.2}. Add the four terms: {5 + 8 × 0.2 + 5 × 0.2<sup>2</sup> + 1 × 0.2<sup>3</sup>}
+= الحدود هي 5 ثم 1.6 ثم 0.2 ثم 0.008.
++ The terms are 5, then 1.6, then 0.2, then 0.008.
+= صحيح. والقياس عند 1.2 هو 6.808 أيضًا.
++ Correct. The measurement at 1.2 is also 6.808.
+= بقي الحد الأخير: 0.2 مضروبة في نفسها ثلاث مرات تساوي 0.008.
++ The last term is still missing: 0.2 cubed is 0.008.
+= بقي حدان: الثالث 0.2 والرابع 0.008.
++ Two terms are still missing: the third is 0.2 and the fourth is 0.008.
+= لماذا قسمنا على 2 ثم على 6؟
++ Why did we divide by 2 and then by 6?
+= اخترنا 6 لأنها أعطت المتر الباقي. لكن في سؤال الامتحان لا يوجد قياس نقارن به، فيجب أن نعرف من أين جاء العددان.
++ We chose 6 because it gave the missing meter. But an exam question has no measurement to compare with, so we must know where the two numbers came from.
+= نكتب ما فعلناه بالحروف ليصلح لأي دالة. مكان الثانية 1 نكتب a، والوقت الذي مضى بعدها هو x − a. أما الأعداد التي ضربناها فلا نعرفها الآن، ونسميها c0 ثم c1 ثم c2 ثم c3:
++ We write what we did with letters so it works for any function. In place of second 1 we write {a}, and the time that passed after it is {x − a}. We do not know the numbers we multiplied yet, so we call them {c<sub>0</sub>}, then {c<sub>1</sub>}, then {c<sub>2</sub>}, then {c<sub>3</sub>}:
+= هذا هو الجمع نفسه، ونريد معرفة الأعداد c
++ This is the same sum, and we want to find the numbers c
+= ضع a مكان x. كم يصبح كل قوس؟
++ Put a in place of x. What does each bracket become?
+= كل قوس أصبح صفرًا، فبقي الحد الأول وحده
++ Every bracket became zero, so only the first term is left
+= نريد c₁. ماذا نفعل حتى يختفي c₀؟
++ We want c₁. What do we do to make c₀ disappear?
+= اشتققنا مرة، والعدد الثابت مشتقته صفر
++ We differentiated once, and the derivative of a constant is zero
+= ضع a مكان x مرة ثانية.
++ Put a in place of x again.
+= عرفنا العدد الثاني
++ We found the second number
+= اشتق مرة ثانية، ثم ضع a مكان x.
++ Differentiate again, then put a in place of x.
+= العدد 2 نزل من الأس 2
++ The number 2 came down from the exponent 2
+= كيف نُخرج c₂ وحده؟
++ How do we get c₂ alone?
+= لذلك قسمنا المشتقة الثانية على 2
++ That is why we divided the second derivative by 2
+= في الحد الأخير ينزل 3 ثم 2. ماذا يحدث بعد الاشتقاق ثلاث مرات؟
++ In the last term, 3 comes down and then 2. What happens after differentiating three times?
+= العددان نزلا من الأس واحدًا بعد الآخر
++ Both numbers came down from the exponent, one after the other
+= أخرج c₃ وحده.
++ Get c₃ alone.
+= ولذلك قسمنا المشتقة الثالثة على 6
++ And that is why we divided the third derivative by 6
+= في المشتقة الثالثة نزل 3 ثم 2 ثم 1، فقسمنا على 6. وفي الرابعة ينزل 4 ثم 3 ثم 2 ثم 1. على أيّ عدد نقسمها؟
++ In the third derivative 3 came down, then 2, then 1, so we divided by {6}. In the fourth, 4 comes down, then 3, then 2, then 1. What do we divide it by?
+= اضرب الأعداد النازلة: 4 × 3 × 2 × 1.
++ Multiply the numbers that came down: 4 × 3 × 2 × 1.
+= صحيح. 4 × 3 × 2 × 1 = 24.
++ Correct. 4 × 3 × 2 × 1 = 24.
+= الأعداد النازلة نضربها، لا نجمعها.
++ We multiply the numbers that came down. We do not add them.
+= اضرب الأعداد النازلة كلها: 4 ثم 3 ثم 2 ثم 1.
++ Multiply all the numbers that came down: 4, then 3, then 2, then 1.
+= هذا الضرب، من العدد نزولًا إلى 1، اسمه المضروب، وعلامته !. فالعدد 2 الذي قسمنا عليه هو 2!، والعدد 6 هو 3!:
++ This product, from the number down to 1, is called the factorial, and its sign is {!}. So the 2 we divided by is {2!}, and the 6 is {3!}:
+= Factorial المضروب
++ Factorial
+= لماذا مضروب الصفر يساوي 1؟
++ Why does zero factorial equal 1?
+= للنزول درجة نقسم على العدد نفسه: 6 ÷ 3 = 2 وهو مضروب 2، ثم 2 ÷ 2 = 1 وهو مضروب 1، ثم 1 ÷ 1 = 1 وهو مضروب 0.
++ To go down one step we divide by the number itself: 6 ÷ 3 = 2, which is 2 factorial, then 2 ÷ 2 = 1, which is 1 factorial, then 1 ÷ 1 = 1, which is 0 factorial.
+= احسب 6! ÷ 5!
++ Calculate {6! ÷ 5!}
+= مضروب 6 يساوي 720، ومضروب 5 يساوي 120.
++ 6 factorial is 720, and 5 factorial is 120.
+= صحيح. 720 ÷ 120 = 6. هذا سؤال في ملف المراجعة، صفحة 10.
++ Correct. 720 ÷ 120 = 6. This question is in the review file, page 10.
+= احسب كل مضروب أولًا، ثم اقسم.
++ Calculate each factorial first, then divide.
+= هذا ناتج 6 ÷ 5. احسب كل مضروب أولًا.
++ This is the result of 6 ÷ 5. Calculate each factorial first.
+= عرفنا الأعداد الأربعة، فنضعها في الجمع الذي بدأنا به: الناتج عند a، ثم المشتقة الأولى، ثم الثانية على 2!، ثم الثالثة على 3!. النقطة a اسمها في الملزمة نقطة التوسع، Expansion point:
++ We know the four numbers, so we put them into the sum we started with: the value at a, then the first derivative, then the second over 2!, then the third over 3!. The handout calls the point {a} the Expansion point:
+= Taylor Series متسلسلة تايلور حول النقطة a
++ Taylor Series<br>about the point a
+= الناتج
++ Value
+= كيف يُكتب الحل في الامتحان؟
++ How do we write the solution in the exam?
+= القياسات الأربعة، 5 و8 و10 و6، جاءت كلها من دالة واحدة. هذه الدالة هي مثال الدكتور في ملف المراجعة:
++ The four measurements, 5, 8, 10 and 6, all came from one function. It is the example of the professor in the review file:
+= في كل سطر نشتق، ثم نضع 1 مكان x، ثم نقسم على المضروب:
++ In each line we differentiate, then put {1} in place of x, then divide by the factorial:
+= كلمة Polynomial تعني دالة مكوّنة من حدود كهذه. وقبل أن تنتقل إلى سؤال آخر تأكد من أمرين: قسمت على المضروب، وكتبت (x − 1) لا x وحده.
++ The word Polynomial means a function made of terms like these. Before you move on to another question, check two things: you divided by the factorial, and you wrote {(x − 1)}, not x alone.
+= واجب المحاضرة الثانية، صفحة 8
++ Lecture 2 homework, page 8
+= Find the Taylor series for f(x) = x2 about a = 2.
+~ جد متسلسلة تايلور للدالة {f(x) = x<sup>2</sup>} حول النقطة {a = 2}.
+= الدالة f(x) = x2 حول النقطة 2، ومشتقتها الثانية 2. كم العدد المضروب في (x − 2)2؟
++ For the function {f(x) = x<sup>2</sup>} about the point {2}, the second derivative is {2}. What number multiplies {(x − 2)<sup>2</sup>}?
+= اقسم المشتقة الثانية على مضروب 2.
++ Divide the second derivative by 2 factorial.
+= صحيح. 2 ÷ 2! = 1، والجواب الكامل 4 + 4(x−2) + (x−2)2.
++ Correct. 2 ÷ 2! = 1, and the full answer is {4 + 4(x−2) + (x−2)<sup>2</sup>}.
+= هذه هي المشتقة الثانية. بقي أن تقسمها على مضروب 2.
++ This is the second derivative. You still have to divide it by 2 factorial.
+= Find the Taylor polynomial for f(x) = x3 about a = 2.
+~ جد كثيرة حدود تايلور للدالة {f(x) = x<sup>3</sup>} حول النقطة {a = 2}.
+= ضع 2 مكان x: 2 × 2 × 2.
++ Put 2 in place of x: 2 × 2 × 2.
+= ضع 2 مكان x: 3 × 4.
++ Put 2 in place of x: 3 × 4.
+= ضع 2 مكان x: 6 × 2.
++ Put 2 in place of x: 6 × 2.
+= المشتقة الثالثة عدد ثابت، فقيمتها لا تتغير.
++ The third derivative is a constant, so its value does not change.
+= الحد الأول هو الناتج عند 2 كما هو.
++ The first term is the value at 2, as it is.
+= المشتقة الأولى مقسومة على 1!.
++ The first derivative divided by 1!.
+= اقسم المشتقة الثانية 12 على 2!.
++ Divide the second derivative 12 by 2!.
+= اقسم المشتقة الثالثة 6 على 3!.
++ Divide the third derivative 6 by 3!.
+= ضع 2 مكان x في كل مشتقة، ثم اقسم على المضروب.
++ Put 2 in place of x in every derivative, then divide by the factorial.
+= صحيح. والجواب يساوي الدالة نفسها تمامًا، لأنها من الدرجة الثالثة وقد أخذنا حدودها كلها.
++ Correct. The answer equals the function exactly, because the function has degree three and we took all its terms.
+# maclaurin
+= متسلسلة ماكلورين
++ Maclaurin Series
+= اسمها في الملزمة: Maclaurin Series
++ Same name in the handout
+= فيديو الشرح، 5 دقائق
++ Video lesson, 5 minutes
+= تكتب e0.1 في الحاسبة فيظهر الجواب فورًا، مع أن الحاسبة في داخلها لا تعرف إلا الجمع والطرح والضرب والقسمة. كيف وصلت إليه؟
++ You type {e<sup>0.1</sup>} in the calculator and the answer appears at once, although inside it the calculator only knows how to add, subtract, multiply and divide. How did it get there?
+= الحرف e عدد ثابت يساوي 2.71828 تقريبًا. نحتاج إلى نقطة نعرف ناتجها، ثم نتحرك منها كما تحركنا مع السيارة. وأسهل نقطة هنا هي الصفر، لأن e0 = 1.
++ The letter {e} is a constant, about {2.71828}. We need a point whose value we know, then we move away from it as we did with the car. The easiest point here is zero, because {e<sup>0</sup> = 1}.
+= نضع 0 مكان a في قانون تايلور، فيصبح x − a هو x وحده ويقصر القانون. هذه الحالة اسمها متسلسلة ماكلورين:
++ We put {0} in place of {a} in the Taylor formula, so {x − a} becomes just {x} and the formula gets shorter. This case is called the Maclaurin series:
+= Maclaurin Series متسلسلة تايلور حول النقطة 0
++ Maclaurin Series<br>Taylor series about the point 0
+= ما مشتقات ex عند الصفر؟
++ What are the derivatives of e<sup>x</sup> at zero?
+= القانون يحتاج إلى الناتج والمشتقات عند الصفر. والدالة ex لا يغيّرها الاشتقاق، فكل مشتقاتها تساويها هي نفسها، وعند الصفر كلها 1. نضع 1 مكان كل واحدة، فلا يبقى في القانون إلا المضروب:
++ The formula needs the value and the derivatives at zero. Differentiating {e<sup>x</sup>} does not change it, so all its derivatives equal the function itself, and at zero they are all {1}. We put 1 in place of each one, and only the factorials are left in the formula:
+= في متسلسلة ex قسمنا x2 على 2! وقسمنا x3 على 3!. على أيّ عدد نقسم الحد التالي x4؟
++ In the series of {e<sup>x</sup>} we divided {x<sup>2</sup>} by 2! and {x<sup>3</sup>} by 3!. What do we divide the next term {x<sup>4</sup>} by?
+= نقسم على مضروب الأس. احسب 4 × 3 × 2 × 1.
++ We divide by the factorial of the exponent. Calculate 4 × 3 × 2 × 1.
+= صحيح. 4! = 24.
++ Correct. 4! = 24.
+= نقسم على المضروب: 4 × 3 × 2 × 1.
++ We divide by the factorial: 4 × 3 × 2 × 1.
+= كم يساوي e0.1 إذن؟
++ So how much is e<sup>0.1</sup>?
+= هذا هو السؤال الذي بدأنا به. نضع 0.1 مكان x ونجمع أول أربعة حدود:
++ This is the question we started with. We put {0.1} in place of x and add the first four terms:
+= الحاسبة تعطي 1.1051709. وصلنا إلى جوابها بالعمليات الأربع وحدها، والفرق أقل من 0.00001.
++ The calculator gives {1.1051709}. We reached its answer with the four operations alone, and the difference is less than {0.00001}.
+= احسب e0.5 بأول ثلاثة حدود: 1 + x + x2 ÷ 2
++ Calculate {e<sup>0.5</sup>} with the first three terms: {1 + x + x<sup>2</sup> ÷ 2}
+= الحدود هي 1 ثم 0.5 ثم 0.25 ÷ 2.
++ The terms are 1, then 0.5, then 0.25 ÷ 2.
+= صحيح. 1 + 0.5 + 0.125 = 1.625.
++ Correct. 1 + 0.5 + 0.125 = 1.625.
+= نسيت القسمة على 2 في الحد الثالث.
++ You forgot to divide by 2 in the third term.
+= بقي الحد الثالث: مربع 0.5 مقسومًا على 2.
++ The third term is still missing: 0.5 squared, divided by 2.
+= هل تنجح الطريقة مع اللوغاريتم؟
++ Does the method work for the logarithm?
+= نريد ln(1.1)، والزر ln في الحاسبة هو اللوغاريتم الطبيعي. ليس له ناتج عند الصفر، فلا نستطيع أن نبدأ من هناك. لكن ln(1) = 0، فنكتب الدالة ln(1 + x)، وعندما يكون x صفرًا نقف عند 1.
++ We want {ln(1.1)}. The {ln} key on the calculator is the natural logarithm. It has no value at zero, so we cannot start there. But {ln(1) = 0}, so we write the function as {ln(1 + x)}, and when x is zero we are standing at 1.
+= نفعل ما فعلناه مع المتسلسلة الأولى: نشتق، ثم نضع 0 مكان x، ثم نقسم على المضروب:
++ We do what we did with the first series: differentiate, then put 0 in place of x, then divide by the factorial:
+= من أين جاء السطر الثاني؟
++ Where did the second line come from?
+= مشتقة ln(1+x) هي 1 ÷ (1+x). كتبناها بأس سالب حتى نستعمل قاعدة القوة في كل اشتقاق بعدها.
++ The derivative of ln(1+x) is 1 ÷ (1+x). We wrote it with a negative exponent so that we can use the power rule in every step after it.
+= نواتج العمود الأخير هي 1 ثم −1/2 ثم 1/3 ثم −1/4. نضربها في x ثم x2 ثم x3 ثم x4، فتخرج المتسلسلة. إشاراتها تتناوب، ومقامها هو الأس نفسه بلا مضروب. قارنها بمتسلسلة ex حتى لا تخلط بينهما:
++ The last column gives 1, then −1/2, then 1/3, then −1/4. We multiply them by {x}, then {x<sup>2</sup>}, then {x<sup>3</sup>}, then {x<sup>4</sup>}, and the series comes out. Its signs alternate, and its denominator is the exponent itself, with no factorial. Compare it with the series of {e<sup>x</sup>} so you do not mix them up:
+= ما الحد الذي يأتي بعد −x4/4 في متسلسلة ln(1 + x)؟
++ Which term comes after {−x<sup>4</sup>/4} in the series of {ln(1 + x)}?
+= الإشارات تتناوب، وآخر إشارة كانت سالبة.
++ The signs alternate, and the last sign was negative.
+= المقام هنا هو الأس نفسه. المضروب في متسلسلة e وحدها.
++ The denominator here is the exponent itself. The factorial belongs only to the series of e.
+= انظر إلى الأمرين: الإشارة بعد السالبة، والمقام.
++ Check two things: the sign after a negative one, and the denominator.
+= صحيح. الإشارة موجبة، والمقام 5.
++ Correct. The sign is positive, and the denominator is 5.
+= أيّ عدد نضع مكان x في ln(1.1)؟
++ What do we put in place of x in ln(1.1)?
+= عندنا متسلسلة ln(1 + x)، والمطلوب ln(1.1). لو وضعنا 1.1 مكان x لحسبنا ln(2.1)، لأن القانون يضيف 1 من عنده. نكتب العدد أولًا على شكل 1 زائد عدد آخر:
++ We have the series of {ln(1 + x)}, and we need {ln(1.1)}. If we put {1.1} in place of x, we would get {ln(2.1)}, because the formula adds its own 1. So first we write the number as 1 plus another number:
+= العدد الآخر هو x، أي 0.1
++ The other number is x, that is 0.1
+= احسب الحدود الأربعة، وانتبه إلى الإشارات.
++ Calculate the four terms, and watch the signs.
+= قسمنا القوى على 1 ثم 2 ثم 3 ثم 4
++ We divided the powers by 1, then 2, then 3, then 4
+= اجمع.
++ Add.
+= والحاسبة تعطي 0.0953102
++ The calculator gives 0.0953102
+= نريد ln(1.5) بمتسلسلة ln(1 + x). كم x؟
++ We want {ln(1.5)} from the series of {ln(1 + x)}. What is {x}?
+= كم نضيف إلى 1 لنصل إلى 1.5؟
++ What do we add to 1 to reach 1.5?
+= صحيح. 1.5 = 1 + 0.5.
++ Correct. 1.5 = 1 + 0.5.
+= لو وضعت 1.5 لحسبت ln(2.5). اكتب العدد على شكل 1 زائد عدد آخر.
++ If you put in 1.5, you would get ln(2.5). Write the number as 1 plus another number.
+= وإذا كانت الدالة x2 + 3x + 2؟
++ What if the function is x<sup>2</sup> + 3x + 2?
+= قد يطلب السؤال متسلسلة دالة عادية ليس لها زر في الحاسبة. هذا مثال الدكتور في ملف المراجعة، وخطواته هي الخطوات السابقة:
++ A question may ask for the series of an ordinary function that has no key on the calculator. This is the example of the professor in the review file, and its steps are the same as before:
+= عادت الدالة نفسها، لأنها مكوّنة من هذه الحدود من البداية. تستطيع أن تتأكد بهذه الملاحظة من أي جواب مشابه.
++ We got the same function back, because it was made of these terms from the start. You can use this to check any similar answer.
+= نريد متسلسلة ماكلورين للدالة f(x) = 4x2 + 5x + 7. مشتقتها الثانية 8. كم العدد المضروب في x2؟
++ We want the Maclaurin series of {f(x) = 4x<sup>2</sup> + 5x + 7}. Its second derivative is {8}. What number multiplies {x<sup>2</sup>}?
+= صحيح. 8 ÷ 2! = 4، وهو العدد الموجود في الدالة نفسها.
++ Correct. 8 ÷ 2! = 4, which is the number in the function itself.
+= بقي أن تقسم على مضروب 2.
++ You still have to divide by 2 factorial.
+= احسب ln(1.5) بأول حدّين من متسلسلة ln(1 + x).
++ Calculate {ln(1.5)} with the first two terms of the series of {ln(1 + x)}.
+= اكتب 1.5 على شكل 1 + x، ثم احسب x ناقص نصف مربعها.
++ Write 1.5 as 1 + x, then calculate x minus half its square.
+= الحد الثاني
++ Second term
+= صحيح. 0.5 − 0.125 = 0.375.
++ Correct. 0.5 − 0.125 = 0.375.
+= نسيت القسمة على 2 في الحد الثاني.
++ You forgot to divide by 2 in the second term.
+= الحد الثاني في هذه المتسلسلة سالب.
++ The second term of this series is negative.
+= هذا هو الحد الأول. اطرح منه الحد الثاني.
++ This is the first term. Subtract the second term from it.
+= ملف المراجعة، صفحة 11
++ Review file, page 11
+= 1) Use the first four terms of the series for ex to approximate e0.2.
+~ 1) استعمل أول أربعة حدود من متسلسلة {e<sup>x</sup>} لتقريب {e<sup>0.2</sup>}.
+= 2) Approximate ln(1.2) using the first four non-zero terms.
+~ 2) قرّب {ln(1.2)} باستعمال أول أربعة حدود لا تساوي صفرًا.
+= مربع 0.2 هو 0.04، ثم اقسمه على 2.
++ 0.2 squared is 0.04, then divide it by 2.
+= مكعب 0.2 هو 0.008، ثم اقسمه على 6.
++ 0.2 cubed is 0.008, then divide it by 6.
+= اجمع الحدود الأربعة، ولا تنقل جواب الزر من الحاسبة.
++ Add the four terms. Do not copy the answer from the calculator key.
+= اكتب 1.2 على شكل 1 زائد عدد آخر.
++ Write 1.2 as 1 plus another number.
+= مربع 0.2 مقسومًا على 2.
++ 0.2 squared, divided by 2.
+= مكعب 0.2 هو 0.008، ثم اقسمه على 3 لا على 6.
++ 0.2 cubed is 0.008, then divide it by 3, not by 6.
+= 0.2 مرفوعة إلى 4 تساوي 0.0016، ثم اقسمها على 4.
++ 0.2 to the power 4 is 0.0016, then divide it by 4.
+= انتبه إلى الإشارات: نطرح الحد الثاني والرابع، ونجمع الثالث.
++ Watch the signs: subtract the second and fourth terms, and add the third.
+= في الأولى نقسم على المضروب، وفي الثانية نقسم على الأس نفسه مع تناوب الإشارات.
++ In the first we divide by the factorial. In the second we divide by the exponent itself, and the signs alternate.
+= صحيح في الاثنين. لاحظ أن مكعب 0.2 قسمناه على 6 في الأولى وعلى 3 في الثانية.
++ Both are correct. Notice that we divided 0.2 cubed by 6 in the first and by 3 in the second.
+# graph
+= إيجاد الجذور
++ Finding roots
+= الجذر والطريقة البيانية
++ Root and Graphical Method
+= اسمهما في الملزمة: Root, Graphical Method
++ Same names in the handout
+= 3 أمثلة في المراجعة
++ 3 examples in the review file
+= ملف المراجعة، صفحة 6
++ Review file, page 6
+= في صباح بارد سجّلنا الحرارة: بعد ساعة كانت −2، وبعد ساعتين أصبحت 4. نريد أن نعرف متى كانت صفرًا.
++ On a cold morning we recorded the temperature: after one hour it was {−2}, and after two hours it became {4}. We want to know when it was zero.
+= قاعدة هذه الحرارة f(x) = x3 − x − 2، والعدد الداخل x هو الوقت. الوقت الذي يجعل الناتج صفرًا اسمه الجذر، Root.
++ The rule of this temperature is {f(x) = x<sup>3</sup> − x − 2}, and the number that goes in, {x}, is the time. The time that makes the result zero is called the Root.
+= في قاعدة أبسط نصل إليه بالجبر: x2 − 4 = 0 تعطي جذرين، هما 2 و−2، لأن كل واحد منهما إذا ضُرب في نفسه أعطى 4.
++ With a simpler rule, algebra gets us there: {x<sup>2</sup> − 4 = 0} gives two roots, 2 and −2, because each of them multiplied by itself gives 4.
+= واجب المحاضرة الثالثة، صفحة 8
++ Lecture 3 homework, page 8
+= Find the two roots of x2 − 9 = 0.
+~ جد جذري المعادلة {x<sup>2</sup> − 9 = 0}.
+= يكفي أن تكتب أحدهما.
++ Writing one of them is enough.
+= أيّ عدد إذا ضُرب في نفسه أعطى 9؟
++ What number multiplied by itself gives 9?
+= صحيح. الجذران هما 3 و−3.
++ Correct. The two roots are 3 and −3.
+= عوّض: 9 × 9 − 9 لا يساوي صفرًا.
++ Check it: 9 × 9 − 9 is not zero.
+= وماذا عن جذر x3 − x − 2؟
++ What about the root of x<sup>3</sup> − x − 2?
+= هذه قاعدة الحرارة التي بدأنا بها. لا يظهر لنا عدد نضعه فيصبح الناتج صفرًا، فنجرب وقتًا ثالثًا. عرفنا الحرارة عند 1 وعند 2، فنحسبها بينهما عند 1.5، ونجد 1.53 − 1.5 − 2 = −0.125:
++ This is the temperature rule we started with. No obvious number makes the result zero, so we test one more point in time. We know the temperature at 1 and at 2, so we calculate it between them at {1.5}, and we get {1.5<sup>3</sup> − 1.5 − 2 = −0.125}:
+= ولا يوجد صفر في الجدول.
++ And there is no zero in the table.
+= متى مرّت الحرارة بالصفر إذن؟
++ So when did the temperature pass zero?
+= عند 1.5 كانت تحت الصفر بقليل، وعند 2 أصبحت فوقه. والحرارة لا تقفز من عدد إلى عدد، فلا بد أنها مرّت بالصفر بينهما. الجذر بين 1.5 و2.
++ At {1.5} it was just below zero, and at {2} it was above it. Temperature does not jump from one number to another, so it must have passed zero in between. The root is between 1.5 and 2.
+= يصح هذا مع كل دالة متصلة، Continuous، أي أن رسمها خط واحد بلا انقطاع. ونكتبه في الامتحان على شكل ضرب، لأن ضرب السالب في الموجب ناتجه سالب:
++ This is true for every Continuous function, that is, a function whose graph is one unbroken line. In the exam we write it as a product, because a negative times a positive is negative:
+= Sign change يوجد جذر بين a وb
++ Sign change<br>There is a root between a and b
+= وإذا لم تتغير الإشارة، فهل يعني ذلك أنه لا يوجد جذر؟
++ If the sign does not change, does that mean there is no root?
+= لا. قد يلامس الخط المحور ثم يعود إلى الجهة نفسها، فيوجد جذر والإشارة لم تتغير.
++ No. The line may touch the axis and go back to the same side, so there is a root although the sign did not change.
+= هذه دالة أخرى من ملف المراجعة: x3 − 4x − 1. هي متصلة، ونواتجها −1 عند 2، و4.625 عند 2.5، و14 عند 3. أين يقع الجذر؟
++ This is another function from the review file: {x<sup>3</sup> − 4x − 1}. It is continuous, and its values are {−1} at 2, {4.625} at 2.5, and {14} at 3. Where is the root?
+= بين 2 و2.5
++ Between 2 and 2.5
+= الناتج موجب عند العددين، فالإشارة لا تتغير بينهما.
++ The value is positive at both numbers, so the sign does not change between them.
+= بين 2.5 و3
++ Between 2.5 and 3
+= انتقل الناتج من سالب إلى موجب والدالة متصلة، فلا بد أن يمر بالصفر.
++ The value went from negative to positive and the function is continuous, so it must pass zero.
+= لا يوجد جذر
++ There is no root
+= ابحث عن عددين متتاليين إشارتا ناتجيهما مختلفتان.
++ Look for two neighboring numbers whose values have opposite signs.
+= صحيح. الناتج سالب عند 2 وموجب عند 2.5.
++ Correct. The value is negative at 2 and positive at 2.5.
+= نعود إلى الحرارة: أيّ عدد بين 1.5 و2؟
++ Back to the temperature: which number between 1.5 and 2?
+= عرفنا أن الجذر بين هذين العددين، ونريد أن نقترب منه أكثر. في الجدول ثلاث نقاط، نضعها على رسم ونصل بينها بخط. المكان الذي يقطع فيه الخط المحور الأفقي هو الجذر:
++ We know the root is between these two numbers, and we want to get closer. The table has three points. We place them on a graph and join them with a line. The place where the line crosses the horizontal axis is the root:
+= منحنى الدالة يقطع المحور الأفقي بين 1.5 و2 عند 1.52 تقريبا
++ The curve of the function crosses the horizontal axis between 1.5 and 2, at about 1.52
+= الحرارة
++ Temperature
+= الجذر ≈ 1.52
++ Root ≈ 1.52
+= نقرأ من الرسم 1.52 تقريبًا. هذه هي الطريقة البيانية، Graphical Method. تأكد منها: غيّر x حتى يقترب الناتج من الصفر:
++ We read about {1.52} from the graph. This is the Graphical Method. Check it: change {x} until the result gets close to zero:
+= أقرب ناتج إلى الصفر عند 1.52.
++ The result closest to zero is at 1.52.
+= جذر الدالة x3 − 4x − 1 يقع بين 2 و2.5. جرّبنا 2.1 فكان الناتج −0.139، وجرّبنا 2.2 فكان 0.848. أيّ العددين أقرب إلى الجذر؟
++ The root of the function {x<sup>3</sup> − 4x − 1} is between 2 and 2.5. We tried 2.1 and got {−0.139}, then tried 2.2 and got {0.848}. Which of the two numbers is closer to the root?
+= الأقرب إلى الجذر هو الذي ناتجه أقرب إلى الصفر.
++ The number closer to the root is the one whose value is closer to zero.
+= صحيح. والتقدير في ملف المراجعة 2.115.
++ Correct. The estimate in the review file is 2.115.
+= قارن الناتجين بلا إشارة: أيّهما أقرب إلى الصفر؟
++ Compare the two values without their signs: which one is closer to zero?
+= وإذا لم يكن في المعادلة صفر؟
++ What if there is no zero in the equation?
+= في ملف المراجعة معادلة شكلها 3x2 + 5 = 2x. لا يوجد صفر في أي طرف، وكل ما فعلناه يبحث عن ناتج يساوي صفرًا. ننقل الحدود إلى طرف واحد، وتتغير إشارة كل حد ننقله:
++ The review file has an equation like this: {3x<sup>2</sup> + 5 = 2x}. Neither side is zero, and everything we did looks for a result equal to zero. So we move all the terms to one side, and each term we move changes its sign:
+= المعادلة كما وردت
++ The equation as given
+= نقلنا 2x فأصبحت سالبة
++ We moved 2x, so it became negative
+= هذه هي الدالة التي نبحث عن جذرها
++ This is the function whose root we look for
+= حوّل المعادلة x3 = 5 إلى دالة نبحث عن جذرها.
++ Turn the equation {x<sup>3</sup> = 5} into a function whose root we look for.
+= عندما ننقل 5 إلى الطرف الآخر تتغير إشارتها.
++ When we move 5 to the other side, its sign changes.
+= بقيت 5 في الطرف الآخر، ويجب أن يصبح ذلك الطرف صفرًا.
++ The 5 is still on the other side, and that side must become zero.
+= انقل 5 إلى الطرف الأيسر، وغيّر إشارتها.
++ Move 5 to the left side and change its sign.
+= صحيح. وهذا أيضًا من واجب المحاضرة الثالثة.
++ Correct. This is also from the Lecture 3 homework.
+= هذه هي الخطوات من أولها إلى آخرها في مثال الحرارة:
++ Here are the steps, from first to last, for the temperature example:
+= نكتب المعادلة وفي أحد طرفيها صفر
++ We write the equation with zero on one side
+= نحسب الناتج عند عدة أعداد في جدول
++ We calculate the value at several numbers in a table
+= نحدد العددين اللذين تتغير الإشارة بينهما
++ We find the two numbers where the sign changes
+= نرسم، ونقرأ مكان التقاطع مع المحور الأفقي
++ We draw, and read where the line crosses the horizontal axis
+= دقة الجواب هنا بقدر دقة الرسم. في الدرسين التاليين نصل إلى الجذر بالحساب وحده.
++ The answer here is only as accurate as the drawing. In the next two lessons we reach the root by calculation alone.
+= If f(1) = −3 and f(2) = +5 and the function is continuous, does a root exist inside the interval? Explain why.
+~ إذا كان {f(1) = −3} وكان {f(2) = +5} والدالة متصلة، فهل يوجد جذر داخل الفترة؟ اشرح السبب.
+= نعم، لأن الإشارتين مختلفتان والدالة متصلة
++ Yes, because the signs are opposite and the function is continuous
+= انتقل الناتج من سالب إلى موجب والدالة متصلة، فلا بد أن يمر بالصفر بينهما.
++ The value went from negative to positive and the function is continuous, so it must pass zero in between.
+= لا، لأن الناتج ليس صفرًا عند 1 ولا عند 2
++ No, because the value is not zero at 1 or at 2
+= الاتصال وحده لا يكفي. الدالة التي ناتجها موجب دائمًا لا تمر بالصفر.
++ Being continuous is not enough. A function that is always positive never passes zero.
+= نعم، لأن لكل دالة متصلة جذرًا
++ Yes, because every continuous function has a root
+= هل الإشارتان متشابهتان أم مختلفتان؟
++ Are the two signs the same or opposite?
+= صحيح. وفي الامتحان يكفي هذا السطر:
++ Correct. In the exam, this line is enough:
+= Estimate the location of a root of f(x) = x2 − 6 using selected values.
+~ قدّر موضع جذر الدالة {f(x) = x<sup>2</sup> − 6} باستعمال أعداد مختارة.
+= ضع 2 مكان x: 4 − 6.
++ Put 2 in place of x: 4 − 6.
+= ضع 2.5 مكان x: 6.25 − 6.
++ Put 2.5 in place of x: 6.25 − 6.
+= ضع 3 مكان x: 9 − 6.
++ Put 3 in place of x: 9 − 6.
+= الناتج عند 2.5 أقرب إلى الصفر بكثير من الناتج عند 2، فالجذر قريب من 2.5.
++ The value at 2.5 is much closer to zero than the value at 2, so the root is near 2.5.
+= احسب الناتج عند كل عدد، ثم ابحث عن مكان تغيّر الإشارة.
++ Calculate the value at each number, then look for the place where the sign changes.
+= صحيح. وتقدير الدكتور في الملف 2.45.
++ Correct. The estimate of the professor in the file is 2.45.
+# bisection
+= طريقة التنصيف
++ Bisection Method
+= اسمها في الملزمة: Bisection Method
++ Same name in the handout
+= ملف المراجعة، صفحة 7
++ Review file, page 7
+= فيديو الشرح، 21 دقيقة
++ Video lesson, 21 minutes
+= في يوم آخر كانت قاعدة الحرارة f(x) = x2 − 5. بعد ساعتين كانت −1، وبعد ثلاث ساعات أصبحت 4، فقد مرّت بالصفر بينهما. في الدرس السابق قرأنا الوقت من الرسم، وهنا نصل إليه بالحساب.
++ On another day the temperature rule was {f(x) = x<sup>2</sup> − 5}. After two hours it was {−1}, and after three hours it became {4}, so it passed zero in between. In the last lesson we read the time from the graph. Here we reach it by calculation.
+= نجرب أوقاتًا بين 2 و3. لو بدأنا من 2.1 ثم 2.2 ثم 2.3 لاحتجنا إلى محاولات كثيرة، وكل محاولة تستبعد جزءًا صغيرًا من الوقت.
++ We try times between 2 and 3. If we started from {2.1}, then {2.2}, then {2.3}, we would need many tries, and each try rules out only a small part of the time.
+= أيّ عدد نجرب حتى نستبعد أكثر؟
++ Which number should we try to rule out more?
+= المنتصف، لأنه يستبعد نصف الوقت بمحاولة واحدة. الوقت من 2 إلى 3 نسميه فترة، ونكتبه [2, 3]. بداية الفترة a ونهايتها b ومنتصفها c:
++ The middle, because it rules out half the time in one try. We call the time from 2 to 3 an interval, and write it {[2, 3]}. The interval starts at {a}, ends at {b}, and its midpoint is {c}:
+= منتصف الفترة
++ Midpoint of the interval
+= نضع 2.5 في القاعدة فتخرج الحرارة 2.52 − 5 = 1.25، أي فوق الصفر. وعند 2 كانت تحته، فالجذر بين 2 و2.5، واستبعدنا كل ما بعد 2.5.
++ We put 2.5 in the rule and the temperature comes out {2.5<sup>2</sup> − 5 = 1.25}, above zero. At 2 it was below zero, so the root is between 2 and 2.5, and we ruled out everything after 2.5.
+= أخذ المنتصف 2.5 مكان الطرف 3، لأن الحرارة موجبة عندهما. نفعل ذلك في كل مرة، حتى تبقى الإشارتان مختلفتين عند الطرفين ويبقى الجذر بينهما:
++ The midpoint 2.5 took the place of the end 3, because the temperature is positive at both. We do this every time, so the signs stay opposite at the two ends and the root stays between them:
+= إشارة الناتج عند المنتصف
++ Sign of the value at the midpoint
+= الفترة الجديدة
++ New interval
+= مثل إشارة الناتج عند a
++ Same as the sign of the value at {a}
+= مثل إشارة الناتج عند b
++ Same as the sign of the value at {b}
+= الناتج صفر
++ The value is zero
+= المنتصف هو الجذر، ونتوقف
++ The midpoint is the root, and we stop
+= الفترة الآن [2, 2.5] للدالة f(x) = x2 − 5. الناتج سالب عند 2 وموجب عند 2.5. أكمل الخطوة التالية:
++ The interval is now {[2, 2.5]} for the function {f(x) = x<sup>2</sup> − 5}. The value is negative at 2 and positive at 2.5. Complete the next step:
+= اجمع 2 و2.5 ثم اقسم على 2.
++ Add 2 and 2.5, then divide by 2.
+= ضع 2.25 مكان x: 5.0625 − 5.
++ Put 2.25 in place of x: 5.0625 − 5.
+= الناتج عند 2.25 موجب، فلا يأخذ المنتصف مكان 2.
++ The value at 2.25 is positive, so the midpoint does not take the place of 2.
+= الناتج عند 2.25 موجب مثل الناتج عند 2.5، فيأخذ مكانه.
++ The value at 2.25 is positive like the value at 2.5, so it takes its place.
+= احسب المنتصف، ثم الناتج عنده، ثم انظر إلى إشارته.
++ Calculate the midpoint, then the value there, then look at its sign.
+= صحيح. الناتج موجب، فأخذ المنتصف مكان 2.5.
++ Correct. The value is positive, so the midpoint took the place of 2.5.
+= ما زالت الفترة واسعة، فماذا نفعل؟
++ The interval is still wide, so what do we do?
+= بعد محاولتين عرفنا أن الجذر بين 2 و2.25، ونريد أن نقترب منه أكثر. نعيد الخطوات نفسها على الفترة الجديدة، لا على الأولى. كل إعادة اسمها تكرار، Iteration. الأول حسبناه معًا، والثاني حسبته أنت، وهذا الثالث بعدهما:
++ After two tries we know the root is between 2 and 2.25, and we want to get closer. We repeat the same steps on the new interval, not on the first one. Each repetition is called an Iteration. We did the first one together, you did the second, and this is the third after them:
+= في التكرار الثالث خرج الناتج سالبًا مثل الناتج عند 2، فأخذ المنتصف 2.125 مكان 2.
++ In the third iteration the value came out negative like the value at 2, so the midpoint 2.125 took the place of 2.
+= أربع فترات متتالية، كل فترة نصف التي قبلها، والجذر يبقى داخلها
++ Four intervals in a row. Each one is half of the one before it, and the root stays inside
+= البداية
++ Start
+= التكرار 1
++ Iteration 1
+= التكرار 2
++ Iteration 2
+= التكرار 3
++ Iteration 3
+= الجذر
++ Root
+= الجذر الدقيق √5 ≈ 2.236، والفترة تضيق حوله في كل مرة. هذه هي طريقة التنصيف، Bisection Method.
++ The exact root is {√5 ≈ 2.236}, and the interval narrows around it each time. This is the Bisection Method.
+= انتهى التكرار الثالث عند الفترة [2.125, 2.25] للدالة f(x) = x2 − 5. أكمل التكرار الرابع:
++ The third iteration ended with the interval {[2.125, 2.25]} for the function {f(x) = x<sup>2</sup> − 5}. Complete the fourth iteration:
+= اجمع 2.125 و2.25 ثم اقسم على 2.
++ Add 2.125 and 2.25, then divide by 2.
+= ضع 2.1875 مكان x: 4.78515625 − 5.
++ Put 2.1875 in place of x: 4.78515625 − 5.
+= الناتج سالب مثل الناتج عند 2.125، فيأخذ المنتصف مكانه.
++ The value is negative like the value at 2.125, so the midpoint takes its place.
+= هذا الطرف لا يتغير.
++ This end does not change.
+= إذا كان الناتج سالبًا أخذ المنتصف مكان الطرف السالب.
++ If the value is negative, the midpoint takes the place of the negative end.
+= صحيح. وهذا آخر تكرار في ملف المراجعة، صفحة 7.
++ Correct. This is the last iteration in the review file, page 7.
+= كم مرة نكرر؟
++ How many times do we repeat?
+= نستطيع أن نكرر بلا نهاية، فنحتاج إلى ما يخبرنا متى يكفي. ننظر إلى طول الفترة: بدأنا من 2 إلى 3 فكان الطول 1، ثم من 2 إلى 2.5 فصار 0.5، ثم 0.25، ثم 0.125.
++ We could repeat forever, so we need something that tells us when it is enough. We look at the length of the interval: we started from 2 to 3 and the length was {1}, then from 2 to 2.5 it became {0.5}, then {0.25}, then {0.125}.
+= كل تكرار يقسم الطول على 2. فبعد n تكرارًا نكون قد قسمنا الطول الأول على 2 مرة في كل تكرار:
++ Each iteration divides the length by 2. So after {n} iterations we have divided the first length by 2 once for every iteration:
+= Interval length طول الفترة بعد n تكرارًا
++ Interval length<br>after n iterations
+= الطول الأخير
++ Final length
+= الطول الأول على 2 أس n
++ First length over 2 to the power n
+= نتوقف عندما يصبح الطول أصغر من الدقة المطلوبة، أو بعد عدد التكرارات الذي يحدده السؤال.
++ We stop when the length becomes smaller than the required accuracy, or after the number of iterations the question gives.
+= بدأنا بفترة طولها 1. كم يصبح طولها بعد 4 تكرارات؟
++ We start with an interval of length {1}. What is its length after {4} iterations?
+= اقسم 1 على 2 أربع مرات متتالية.
++ Divide 1 by 2 four times in a row.
+= صحيح. 1 ÷ 16 = 0.0625.
++ Correct. 1 ÷ 16 = 0.0625.
+= قسمت على 4. كل تكرار يقسم على 2، فاقسم على 2 أربع مرات.
++ You divided by 4. Each iteration divides by 2, so divide by 2 four times.
+= هذا الطول بعد ثلاثة تكرارات. اقسم مرة أخرى.
++ This is the length after three iterations. Divide once more.
+= وهل تنجح دائمًا؟
++ Does it always work?
+= اعتمدنا من البداية على أن الحرارة سالبة عند طرف وموجبة عند الآخر. لو كانت موجبة عند الطرفين لما عرفنا أيّ نصف نُبقي. ولو كان في الرسم انقطاع لقفز الناتج فوق الصفر من غير أن يمر به. لذلك نكتب شرطين في أول الحل:
++ From the start we relied on the temperature being negative at one end and positive at the other. If it were positive at both ends, we would not know which half to keep. And if the graph had a break, the value could jump over zero without passing through it. So we write two conditions at the start of the solution:
+= الدالة متصلة على الفترة
++ The function is continuous on the interval
+= إشارتا الناتج عند الطرفين مختلفتان
++ The values at the two ends have opposite signs
+= ناتج الدالة x2 − 5 عند 3 هو 4، وعند 4 هو 11. هل تصلح الطريقة على الفترة [3, 4]؟
++ The value of the function {x<sup>2</sup> − 5} is {4} at 3 and {11} at 4. Does the method work on the interval {[3, 4]}?
+= لا، لأن الناتج موجب عند الطرفين
++ No, because the value is positive at both ends
+= الاتصال شرط واحد. والشرط الثاني أن تختلف الإشارتان، وهما هنا موجبتان.
++ Being continuous is one condition. The second is that the signs are opposite, and here both are positive.
+= نعم، لأن الدالة متصلة
++ Yes, because the function is continuous
+= طول الفترة ليس شرطًا. انظر إلى إشارتي الناتج.
++ The length of the interval is not a condition. Look at the signs of the two values.
+= نعم، لأن الفترة صغيرة
++ Yes, because the interval is small
+= تأكد من الشرطين واحدًا بعد الآخر.
++ Check the two conditions one after the other.
+= صحيح. 4 × 11 = 44، وهو ليس أصغر من صفر.
++ Correct. 4 × 11 = 44, which is not less than zero.
+= الدالة f(x) = x3 − x − 2 على الفترة [1, 2]: الناتج −2 عند 1 و4 عند 2. والمنتصف 1.5 ناتجه −0.125. ما الفترة الجديدة؟
++ For the function {f(x) = x<sup>3</sup> − x − 2} on the interval {[1, 2]}, the value is {−2} at 1 and {4} at 2. The value at the midpoint {1.5} is {−0.125}. What is the new interval?
+= الناتج سالب عند الطرفين، فالإشارة لا تتغير في هذه الفترة.
++ The value is negative at both ends, so the sign does not change in this interval.
+= هذه هي الفترة الأولى. يجب أن نستبعد نصفها.
++ This is the first interval. We must rule out half of it.
+= المنتصف يأخذ مكان الطرف الذي له الإشارة نفسها.
++ The midpoint takes the place of the end that has the same sign.
+= صحيح. ناتج المنتصف سالب مثل ناتج 1، فأخذ مكان 1. هذا المثال في ملف المراجعة، صفحة 8.
++ Correct. The value at the midpoint is negative like the value at 1, so it took the place of 1. This example is in the review file, page 8.
+= Perform the first three iterations of the bisection method for f(x) = x2 − 3 on [1, 2].
+~ نفّذ أول ثلاثة تكرارات من طريقة التنصيف للدالة {f(x) = x<sup>2</sup> − 3} على الفترة {[1, 2]}.
+= تستطيع أن تضغط «تحقق» بعد كل سطر، قبل أن تنتقل إلى السطر الذي بعده:
++ You can press the green button after each line, before you move on to the next one:
+= ضع 1 مكان x: 1 − 3.
++ Put 1 in place of x: 1 − 3.
+= ضع 2 مكان x: 4 − 3.
++ Put 2 in place of x: 4 − 3.
+= اجمع 1 و2 ثم اقسم على 2.
++ Add 1 and 2, then divide by 2.
+= ضع 1.5 مكان x: 2.25 − 3.
++ Put 1.5 in place of x: 2.25 − 3.
+= الناتج عند 1.5 سالب مثل الناتج عند 1، فيأخذ المنتصف مكان a.
++ The value at 1.5 is negative like the value at 1, so the midpoint takes the place of a.
+= هذا الطرف لم يتغير في التكرار الأول.
++ This end did not change in the first iteration.
+= اجمع 1.5 و2 ثم اقسم على 2.
++ Add 1.5 and 2, then divide by 2.
+= ضع 1.75 مكان x: 3.0625 − 3.
++ Put 1.75 in place of x: 3.0625 − 3.
+= هذا الطرف لم يتغير في التكرار الثاني.
++ This end did not change in the second iteration.
+= الناتج عند 1.75 موجب مثل الناتج عند 2، فيأخذ المنتصف مكان b.
++ The value at 1.75 is positive like the value at 2, so the midpoint takes the place of b.
+= اجمع 1.5 و1.75 ثم اقسم على 2.
++ Add 1.5 and 1.75, then divide by 2.
+= ضع 1.625 مكان x: 2.640625 − 3.
++ Put 1.625 in place of x: 2.640625 − 3.
+= الناتج عند 1.625 سالب، فيأخذ المنتصف مكان a.
++ The value at 1.625 is negative, so the midpoint takes the place of a.
+= هذا الطرف لم يتغير في التكرار الثالث.
++ This end did not change in the third iteration.
+= المنتصف يأخذ مكان الطرف الذي له الإشارة نفسها، وكل تكرار يبدأ من آخر فترة.
++ The midpoint takes the place of the end that has the same sign, and each iteration starts from the last interval.
+= صحيح. ابدأ جوابك في الامتحان بسطر الشرطين، ثم التكرارات:
++ Correct. In the exam, start your answer with the line of the two conditions, then the iterations:
+# newton
+= طريقة نيوتن–رافسون
++ <span class="nb">Newton–Raphson</span> Method
+= اسمها في الملزمة: Newton–Raphson Method
++ Same name in the handout
+= 4 أمثلة، ولم تكن في امتحان المنتصف
++ 4 examples, not in the midterm
+= ملف المراجعة، صفحة 8
++ Review file, page 8
+= فيديو الشرح من الدقيقة 4، مدته 11 دقيقة
++ Video lesson from minute 4, 11 minutes long
+= مرّت 3 ساعات، والحرارة الآن 6، وهي تزيد 6 درجات في الساعة. فمتى كانت صفرًا؟
++ {3} hours have passed. The temperature is now {6}, and it rises {6} degrees per hour. So when was it zero?
+= إذا كانت تزيد 6 كل ساعة فقد احتاجت إلى ساعة واحدة لتصل من 0 إلى 6. نرجع ساعة إلى الوراء:
++ If it rises 6 every hour, it needed one hour to go from 0 to 6. We go back one hour:
+= الوقت الآن
++ Time now
+= الحرارة على سرعة الزيادة
++ Temperature over its rate of rise
+= نتأكد من الجواب. قاعدة هذه الحرارة f(x) = x2 − 3، فنضع فيها 2 ونجد 22 − 3 = 1. كانت الحرارة عند الساعة 2 درجة واحدة، لا صفرًا.
++ We check the answer. The rule of this temperature is {f(x) = x<sup>2</sup> − 3}, so we put in 2 and get {2<sup>2</sup> − 3 = 1}. At hour 2 the temperature was one degree, not zero.
+= لماذا لم نصل إلى الصفر؟
++ Why did we not reach zero?
+= حسبنا كأن الحرارة تزيد 6 في كل ساعة، وهي لم تكن كذلك. سرعة الزيادة هي المشتقة f′(x) = 2x: عند الساعة 3 كانت 6، وعند الساعة 2 كانت 4 فقط.
++ We calculated as if the temperature rises 6 every hour, and it did not. The rate of rise is the derivative {f′(x) = 2x}: at hour 3 it was {6}, and at hour 2 it was only {4}.
+= لكننا اقتربنا كثيرًا: كانت الحرارة 6 وصارت 1. فنعيد الحساب نفسه من الساعة 2، وبسرعة الزيادة التي عندها.
++ But we got much closer: the temperature was 6 and became 1. So we repeat the same calculation from hour 2, with the rate of rise there.
+= الوقت 2، والحرارة عنده 1، وتزيد بسرعة 4 درجات في الساعة. إلى أيّ وقت نرجع بالحساب نفسه؟
++ The time is {2}, the temperature there is {1}, and it rises at {4} degrees per hour. What time do we go back to, using the same calculation?
+= اقسم الحرارة على سرعة الزيادة، ثم اطرح الناتج من 2.
++ Divide the temperature by its rate of rise, then subtract the result from 2.
+= صحيح. 2 − 1 ÷ 4 = 1.75. والحرارة عنده 0.0625 فقط، فكل إعادة تقرّبنا أكثر.
++ Correct. 2 − 1 ÷ 4 = 1.75. The temperature there is only 0.0625, so each repetition brings us closer.
+= هذا هو مقدار الرجوع. اطرحه من 2.
++ This is how far we go back. Subtract it from 2.
+= نرجع إلى الوراء، فنطرح 0.25 ولا نجمعها.
++ We go back, so we subtract 0.25. We do not add it.
+= هكذا تبدو أول خطوة على الرسم. كنا عند الساعة 3 والحرارة 6، فنزلنا على خط مستقيم حتى وصلنا إلى المحور عند الساعة 2. هذا الخط يلامس المنحنى عند نقطة البداية، واسمه المماس:
++ This is how the first step looks on the graph. We were at hour 3 with temperature 6, and we went down a straight line until we reached the axis at hour 2. This line touches the curve at the starting point, and it is called the tangent:
+= المماس عند 3 يصل إلى المحور عند 2، وهو أقرب إلى الجذر من 3
++ The tangent at 3 reaches the axis at 2, which is closer to the root than 3
+= الحرارة 6
++ Temperature 6 @640:580,175.5 @400:250,52
+= الحرارة 1
++ Temperature 1 @640:150,233.3 @400:70,219.7
+= المماس
++ Tangent
+= المنحنى
++ Curve
+= كيف نكتب هذه الخطوة لأي دالة؟
++ How do we write this step for any function?
+= في المرتين فعلنا الشيء نفسه: قسمنا الحرارة على سرعة زيادتها، ثم طرحنا الناتج من الوقت. نكتب ذلك بالرموز حتى يصلح لأي سؤال.
++ Both times we did the same thing: we divided the temperature by its rate of rise, then subtracted the result from the time. We write that in symbols so it works for any question.
+= الوقت الذي نقف عنده اسمه التخمين xn، والحرارة هي الناتج f(xn)، وسرعة زيادتها هي المشتقة f′(xn):
++ The time we stand at is called the guess {x<sub>n</sub>}, the temperature is the value {f(x<sub>n</sub>)}, and its rate of rise is the derivative {f′(x<sub>n</sub>)}:
+= Newton–Raphson formula قانون نيوتن–رافسون
++ Newton–Raphson formula
+= التخمين الجديد
++ New guess
+= التخمين الحالي
++ Current guess
+= الناتج على المشتقة
++ Value over derivative
+= نكمل الحرارة f(x) = x2 − 3. وصلنا إلى التخمين 1.75، والناتج عنده 0.0625، والمشتقة 2 × 1.75 = 3.5. كم التخمين الجديد بالقانون؟ اكتب أربع منازل عشرية.
++ We continue with the temperature {f(x) = x<sup>2</sup> − 3}. We reached the guess {1.75}. The value there is {0.0625}, and the derivative is {2 × 1.75 = 3.5}. What is the new guess by the formula? Write four decimal places.
+= احسب 0.0625 ÷ 3.5، ثم اطرح الناتج من 1.75.
++ Calculate 0.0625 ÷ 3.5, then subtract the result from 1.75.
+= صحيح. والجذر الدقيق 1.7321 بأربع منازل أيضًا.
++ Correct. The exact root is also 1.7321 to four decimal places.
+= في القانون نطرح ناتج القسمة، ولا نجمعه.
++ In the formula we subtract the result of the division. We do not add it.
+= هذا ناتج القسمة وحده. اطرحه من 1.75.
++ This is only the result of the division. Subtract it from 1.75.
+= هذه تكرارات الحرارة كلها. كل سطر يبدأ من ناتج السطر الذي قبله:
++ Here are all the iterations for the temperature. Each line starts from the result of the line before it:
+= الحرارة x2 − 3 تصبح صفرًا عند √3 ≈ 1.732050808. وصلنا إليه بأربعة تكرارات، والفرق أقل من 0.00000001. وفي واجب الدرس السابق كانت الدالة نفسها، لكن الجذر بقي بعد ثلاثة تكرارات بين 1.625 و1.75.
++ The temperature {x<sup>2</sup> − 3} becomes zero at {√3 ≈ 1.732050808}. We reached it in four iterations, and the difference is less than {0.00000001}. The homework of the last lesson had the same function, but after three iterations the root was still between {1.625} and {1.75}.
+= كيف نختار التخمين الأول؟
++ How do we choose the initial guess?
+= في كل أمثلة ملف المراجعة يكون معطى في السؤال. أما الفيديو فيذكر شرطًا إضافيًا لاختياره باستعمال المشتقة الثانية، وهذا الشرط غير موجود في ملازمك.
++ In all the examples of the review file it is given in the question. The video adds another condition for choosing it, using the second derivative, and this condition is not in your handouts.
+= كيف نحسب هذه الأعداد الطويلة بسرعة؟
++ How do we calculate these long numbers quickly?
+= كتابة عدد مثل 1.732142857 في كل تكرار متعبة، ويسهل أن نخطئ فيها. الزر Ans في الحاسبة يستدعي آخر ناتج، فنكتب قانون الحرارة مرة واحدة:
++ Writing a number like 1.732142857 in every iteration is tiring, and it is easy to make a mistake. The {Ans} key on the calculator recalls the last result, so we write the formula of the temperature once:
+= أدخل التخمين الأول
++ Enter the initial guess
+= اكتب القانون، وضع Ans مكان التخمين
++ Write the formula, with Ans in place of the guess
+= كل ضغطة تعطي التكرار التالي
++ Each press gives the next iteration
+= جرّب بحاسبتك f(x) = x2 − 2 والتخمين الأول 1.5. ماذا يظهر بعد ثلاثة تكرارات؟
++ Try {f(x) = x<sup>2</sup> − 2} on your calculator with the initial guess {1.5}. What does it show after three iterations?
+= اكتب 1.5 ثم =، ثم Ans − (Ans² − 2) ÷ (2 × Ans)، ثم اضغط = ثلاث مرات.
++ Type 1.5 then =, then Ans − (Ans² − 2) ÷ (2 × Ans), then press = three times.
+= صحيح. وهو الجواب نفسه في ملف المراجعة، صفحة 8.
++ Correct. It is the same answer as in the review file, page 8.
+= هذا هو التكرار الأول. اضغط علامة المساواة مرتين أخريين.
++ This is the first iteration. Press the equals key two more times.
+= هذا هو التكرار الثاني. اضغط علامة المساواة مرة أخرى.
++ This is the second iteration. Press the equals key once more.
+= متى نتوقف؟
++ When do we stop?
+= كل تكرار يقرّبنا، لكن لا بد أن نكتفي في وقت ما. أحيانًا يحدد السؤال عدد التكرارات. وأحيانًا يعطي عددًا صغيرًا ε اسمه السماحية، وهو أكبر فرق نقبله، فنتوقف عندما يتحقق أحد هذين الشرطين:
++ Each iteration brings us closer, but at some point it has to be enough. Sometimes the question gives the number of iterations. Sometimes it gives a small number {ε} called the tolerance, the largest difference we accept, and we stop when one of these two conditions is met:
+= الفرق بين آخر تخمينين أصغر من السماحية
++ The difference between the last two guesses is smaller than the tolerance
+= الناتج قريب جدًا من الصفر
++ The value is very close to zero
+= آخر تخمينين 2.2361 و2.2360، والسماحية ε = 0.001. هل نتوقف؟
++ The last two guesses are {2.2361} and {2.2360}, and the tolerance is {ε = 0.001}. Do we stop?
+= نعم، لأن الفرق بينهما 0.0001 فقط
++ Yes, because the difference between them is only 0.0001
+= لا نحتاج إلى أن يتساويا. يكفي أن يكون الفرق أصغر من السماحية.
++ They do not have to be equal. It is enough that the difference is smaller than the tolerance.
+= لا، لأن العددين مختلفان
++ No, because the two numbers are different
+= الجواب في هذه الطريقة تقريبي، والسماحية تحدد متى نكتفي.
++ The answer in this method is approximate, and the tolerance says when it is good enough.
+= لا، لأننا لم نصل إلى الجذر الدقيق
++ No, because we have not reached the exact root
+= اطرح التخمينين، ثم قارن الفرق بالسماحية.
++ Subtract the two guesses, then compare the difference with the tolerance.
+= صحيح. 0.0001 أصغر من 0.001.
++ Correct. 0.0001 is smaller than 0.001.
+= وهل يوجد تخمين لا يصلح؟
++ Is there a guess that does not work?
+= لو بدأنا من الساعة 0 لكانت سرعة الزيادة 2 × 0 = 0. القانون يقسم على المشتقة، والقسمة على صفر مستحيلة. وعلى الرسم يكون المماس أفقيًا، فلا يصل إلى المحور أبدًا:
++ If we started at hour 0, the rate of rise would be {2 × 0 = 0}. The formula divides by the derivative, and dividing by zero is impossible. On the graph the tangent is horizontal, so it never reaches the axis:
+= المماس عند الصفر خط أفقي لا يلتقي بالمحور
++ The tangent at zero is a horizontal line that never meets the axis
+= المماس أفقي
++ Horizontal tangent
+= المحور
++ Axis
+= نختار عندها تخمينًا آخر. وتبرير ذلك واجب في المحاضرة الثالثة، ويُكتب هكذا:
++ In that case we choose another guess. Explaining why is a homework question in Lecture 3, and it is written like this:
+= الدالة f(x) = x2 − 4x + 1، ومشتقتها 2x − 4. أيّ عدد لا يصلح أن يكون التخمين الأول؟
++ The function is {f(x) = x<sup>2</sup> − 4x + 1}, and its derivative is {2x − 4}. Which number cannot be the initial guess?
+= ابحث عن العدد الذي يجعل 2x − 4 صفرًا.
++ Look for the number that makes {2x − 4} zero.
+= صحيح. المشتقة عند 2 تساوي صفرًا، ولا يمكن القسمة على صفر.
++ Correct. The derivative at 2 is zero, and we cannot divide by zero.
+= المشتقة عند 0 تساوي −4، والقسمة عليها ممكنة.
++ The derivative at 0 is −4, and dividing by it is possible.
+= المشتقة عند 4 تساوي 4، والقسمة عليها ممكنة.
++ The derivative at 4 is 4, and dividing by it is possible.
+= f(x) = x2 − 5 والتخمين الأول 2. الناتج عنده −1، والمشتقة 4. كم التخمين التالي؟
++ {f(x) = x<sup>2</sup> − 5}, and the initial guess is {2}. The value there is {−1}, and the derivative is {4}. What is the next guess?
+= الناتج سالب، فانتبه إلى الإشارتين: 2 − (−1 ÷ 4).
++ The value is negative, so watch the two signs: 2 − (−1 ÷ 4).
+= صحيح. طرح العدد السالب يصبح جمعًا: 2 + 0.25 = 2.25. وهذا أول تكرار في واجب المحاضرة الثالثة، صفحة 8.
++ Correct. Subtracting a negative number becomes adding: 2 + 0.25 = 2.25. This is the first iteration in the Lecture 3 homework, page 8.
+= الناتج سالب، وطرح العدد السالب يصبح جمعًا.
++ The value is negative, and subtracting a negative number becomes adding.
+= هذا ناتج القسمة وحده. اطرحه من 2.
++ This is only the result of the division. Subtract it from 2.
+= ملف المراجعة، صفحة 9
++ Review file, page 9
+= Use the Newton–Raphson method for f(x) = x3 − 2x − 5, with x0 = 2. Perform three iterations.
+~ استعمل طريقة نيوتن–رافسون للدالة {f(x) = x<sup>3</sup> − 2x − 5} والتخمين الأول {x<sub>0</sub> = 2}. نفّذ ثلاثة تكرارات.
+= اكتب آخر تخمينين بست منازل عشرية على الأقل:
++ Write the last two guesses with at least six decimal places:
+= ضع 2 مكان x: 8 − 4 − 5.
++ Put 2 in place of x: 8 − 4 − 5.
+= ضع 2 في المشتقة: 12 − 2.
++ Put 2 in the derivative: 12 − 2.
+= الناتج سالب: 2 − (−1 ÷ 10).
++ The value is negative: 2 − (−1 ÷ 10).
+= ابدأ من 2.1: الناتج عنده 0.061 والمشتقة 11.23.
++ Start from 2.1: the value there is 0.061 and the derivative is 11.23.
+= ابدأ من ناتج السطر السابق كاملًا، لا من 2.1.
++ Start from the full result of the line before, not from 2.1.
+= اشتق أولًا، ثم ابدأ كل تكرار من آخر تخمين.
++ Differentiate first, then start each iteration from the last guess.
+= صحيح. لاحظ أن x₂ وx₃ متساويان حتى أربع منازل، أي أننا وصلنا إلى الجذر.
++ Correct. Notice that x₂ and x₃ agree to four decimal places, so we have reached the root.
+# mistakes
+= قبل الامتحان
++ Before the exam
+= اكتشف الخطأ
++ Find the Mistake
+= أخطاء يحذّر منها الدكتور في ملف المراجعة
++ Mistakes the professor warns about in the review file
+= صفحة 9 في المراجعة
++ page 9 of the review file
+= المحاضرة الثالثة، صفحة 7
++ Lecture 3, page 7
+= كل حل تراه هنا فيه خطأ واحد يُنقص الدرجة. ابحث عنه بنفسك قبل أن تقرأ الاختيارات.
++ Every solution you see here has one mistake that costs marks. Look for it yourself before you read the choices.
+= العدد الحقيقي 200 والعدد التقريبي 196، وكتب طالب:
++ The true value is {200} and the approximate value is {196}. A student wrote:
+= السطر الأول
++ First line
+= السطر الثاني
++ Second line
+= السطر الثالث
++ Third line
+= أين بدأ الخطأ؟
++ Where did the mistake start?
+= في السطر الثاني: قسم على العدد التقريبي
++ In the second line: divided by the approximate value
+= الطرح صحيح، والخطأ المطلق 4.
++ The subtraction is right, and the absolute error is 4.
+= في السطر الأول: الطرح خاطئ
++ In the first line: the subtraction is wrong
+= الضرب في 100 صحيح. العدد الذي وصل إليه من السطر السابق هو الخاطئ.
++ Multiplying by 100 is right. The number that came from the line before is the wrong one.
+= في السطر الثالث: لا نضرب في 100
++ In the third line: we do not multiply by 100
+= على أيّ عدد نقسم الخطأ المطلق؟
++ Which number do we divide the absolute error by?
+= صحيح. نقسم على العدد الحقيقي: 4 ÷ 200 = 0.02، أي 2%.
++ Correct. We divide by the true value: 4 ÷ 200 = 0.02, that is 2%.
+= وكتب طالب آخر متسلسلة ماكلورين للدالة ex هكذا:
++ Another student wrote the Maclaurin series of the function {e<sup>x</sup>} like this:
+= مقام الحد الأخير خاطئ. أيّ عدد تضع مكان 3؟
++ The denominator of the last term is wrong. Which number do you put in place of 3?
+= في هذه المتسلسلة نقسم على المضروب. احسب مضروب 3.
++ In this series we divide by the factorial. Calculate 3 factorial.
+= صحيح. مضروب 3 يساوي 6. القسمة على الأس نفسه تكون في متسلسلة ln(1+x).
++ Correct. 3 factorial is 6. Dividing by the exponent itself belongs to the series of ln(1+x).
+= هذا هو العدد الخاطئ نفسه. نقسم على مضروبه.
++ This is the wrong number itself. We divide by its factorial.
+= المضروب هو 3 × 2 × 1، لا 3 × 3.
++ The factorial is 3 × 2 × 1, not 3 × 3.
+= في التنصيف، الدالة f(x) = x2 − 3 على الفترة [1, 2]. الناتج عند 1 هو −2، وعند 2 هو 1. وجاء في الحل:
++ In bisection, the function is {f(x) = x<sup>2</sup> − 3} on the interval {[1, 2]}. The value is {−2} at 1 and {1} at 2. The solution says:
+= المنتصف
++ Midpoint
+= الناتج عند المنتصف
++ Value at the midpoint
+= ما الفترة الجديدة الصحيحة؟
++ What is the correct new interval?
+= هذه هي الفترة المكتوبة في الحل. الناتج سالب عند طرفيها، فالإشارة لا تتغير فيها.
++ This is the interval written in the solution. The value is negative at both its ends, so the sign does not change in it.
+= هذه هي الفترة الأولى. يجب أن نستبعد نصفها بعد كل تكرار.
++ This is the first interval. We must rule out half of it after each iteration.
+= صحيح. الناتج عند المنتصف سالب مثل الناتج عند 1، فأخذ مكان 1.
++ Correct. The value at the midpoint is negative like the value at 1, so it took the place of 1.
+= وفي نيوتن، الدالة f(x) = x2 − 2 والتخمين الأول 1.5:
++ And in Newton's method, the function is {f(x) = x<sup>2</sup> − 2} and the initial guess is {1.5}:
+= التكرار الأول
++ First iteration
+= التكرار الثاني
++ Second iteration
+= ما الخطأ في التكرار الثاني؟
++ What is the mistake in the second iteration?
+= بدأ من 1.5، والصحيح أن يبدأ من 1.416667
++ It starts from 1.5, but it should start from 1.416667
+= القسمة مرتبة ترتيبًا صحيحًا: الناتج على المشتقة.
++ The division is in the right order: value over derivative.
+= قلب القسمة، فوضع المشتقة فوق الناتج
++ The division is upside down, with the derivative over the value
+= المشتقة صحيحة: 2 × 1.416667 ≈ 2.833333.
++ The derivative is right: 2 × 1.416667 ≈ 2.833333.
+= حساب المشتقة خاطئ
++ The derivative is calculated wrong
+= انظر إلى العدد الأول بعد علامة المساواة في كل تكرار.
++ Look at the first number after the equals sign in each iteration.
+= صحيح. كل تكرار يبدأ من آخر تخمين: 1.416667 − 0.002451 = 1.414216.
++ Correct. Each iteration starts from the last guess: 1.416667 − 0.002451 = 1.414216.
+= بقيت مقارنة بين الطرق الثلاث. وردت في المحاضرة الثالثة وفي واجبها، ولم تُذكر في ملف المراجعة:
++ One comparison is left, between the three methods. It is in Lecture 3 and its homework, and the review file does not mention it:
+= البيانية Graphical
++ Graphical
+= التنصيف Bisection
++ Bisection
+= نيوتن Newton
++ Newton
+= ماذا تحتاج؟
++ What does it need?
+= جدول ورسم
++ A table and a graph
+= فترة تتغير فيها الإشارة
++ An interval where the sign changes
+= تخمين أول ومشتقة
++ An initial guess and a derivative
+= تعطي تقديرًا فقط
++ Gives only an estimate
+= بطيئة
++ Slow
+= سريعة
++ Fast
+= هل تصل إلى الجذر دائمًا؟
++ Does it always reach the root?
+= تحدد مكانه تقريبًا
++ Shows roughly where it is
+= نعم، إذا تحقق الشرطان
++ Yes, if the two conditions hold
+= لا، يعتمد ذلك على التخمين الأول
++ No, it depends on the initial guess
+= Compare bisection and Newton's method in terms of speed and convergence guarantee.
+~ قارن بين طريقة التنصيف وطريقة نيوتن من حيث السرعة وضمان الوصول إلى الجذر.
+= نيوتن أسرع، والتنصيف مضمون الوصول إذا تحقق شرطاه
++ Newton is faster, and bisection is sure to reach the root if its two conditions hold
+= التنصيف يقسم الفترة على 2 فقط في كل تكرار، فهو الأبطأ.
++ Bisection only divides the interval by 2 in each iteration, so it is the slower one.
+= التنصيف أسرع، ومضمون الوصول أيضًا
++ Bisection is faster, and it is also sure to reach the root
+= نيوتن يعتمد على التخمين الأول، وقد يبتعد عن الجذر أو يتوقف إذا كانت المشتقة صفرًا.
++ Newton depends on the initial guess, and it may move away from the root, or stop if the derivative is zero.
+= نيوتن أسرع، ومضمون الوصول دائمًا
++ Newton is faster, and it always reaches the root
+= انظر إلى آخر سطرين في الجدول.
++ Look at the last two rows of the table.
+= صحيح. وهذه صيغة الجواب بالإنجليزية:
++ Correct. This is how to write the answer:
+# nav
+# phone copy only
+= تكرار 1
++ Iter. 1
+= تكرار 2
++ Iter. 2
+= تكرار 3
++ Iter. 3
+= ملفات المادة ومصادرها
++ Course files and sources
+= ملف المراجعة
++ Review file
+= المحاضرة الأولى
++ Lecture 1
+= المحاضرة الثانية
++ Lecture 2
+= المحاضرة الثالثة
++ Lecture 3
+= شرح المادة بالفيديو
++ Full course on video
+</script>
 <script>
 (function () {
   var R = document.documentElement, TEST = location.search === '?test', LOOK = location.search.match(/^\?all(?:&y=(\d+))?$/), mem = {}, calm = TEST || matchMedia('(prefers-reduced-motion:reduce)').matches, pace = TEST ? 0 : 1;
@@ -1250,12 +2931,54 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   function has(a, x) { return a.indexOf(x) > -1; }
   function wait(t) { return new Promise(function (r) { setTimeout(r, t); }); }
   function ic(n, s) { return '<svg class="ic" width="' + s + '" height="' + s + '" aria-hidden="true"><use href="#i-' + n + '"></use></svg>'; }
+  /* Two languages. #en holds pairs of lines: "= " an Arabic text and under it "+ " its English. "~ " is the Arabic that the translation button shows, when it is not the same text.
+     two() puts both languages in one place. In the English a formula is written {x + 1} */
+  var EN = {}, AR = {}, lost = [];
+  function flat(s) { var d = document.createElement('div'); d.innerHTML = s.replace(/<br\s*\/?>/g, ' '); return d.textContent.replace(/[\u200e\u200f\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim(); }
+  function arabic(s) { return /[\u0621-\u064A]/.test(s); }
+  /* {formula} becomes .c. In a paragraph (p) a long one stands alone on a phone, and every sentence starts its own line there */
+  function chips(s, p) {
+    s = s.replace(/ ([=+\u2212\u00D7\u00F7\u2248]) /g, '\u00A0$1\u00A0').replace(/\{([^{}]+)\}([.,:;?!\u060C\u061F]*)/g, function (_, f, end) {
+      var long = p && f.replace(/<[^>]*>/g, '').length > 17 ? ' f' : ''; f = '<bdi class="c' + long + '">' + f + '</bdi>';
+      return end ? '<span class="nb' + long + '">' + f + (long ? '<span class="endp">' + end + '</span>' : end) + '</span>' : f;
+    });
+    return p ? s.replace(/([.?!\u061F](?:<\/span>)*) (?=[A-Z\u0621-\u064A<])/g, '$1<i class="br"></i> ') : s;
+  }
+  (function (k) { el('en').textContent.split('\n').forEach(function (l) { var m = l.slice(0, 2), t = l.slice(2); if (m === '= ') k = flat(t); if (m === '+ ') EN[k] = t; if (m === '~ ') AR[k] = t; }); })();
+  function two(s, p) { var k = flat(s), e = EN[k]; if (!e) { if (arabic(k)) lost.push(k); return s; } return '<span class="l-ar" lang="ar">' + s + '</span><span class="l-en" lang="en">' + chips(e, p) + '</span>'; }
+  function say2(ar, en) { return R.lang === 'en' ? en : ar; }
+  function txt(ar) { return say2(ar, flat(chips(EN[ar] || ar))); }
+  /* a question: the English stays, and its Arabic waits in .qa for the button */
+  function ask(g) {
+    var ps = [].slice.call(g.children).filter(function (x) { return x.matches('p'); }), box = document.createElement('div'); if (!ps.length) return;
+    box.className = 'qa'; box.lang = 'ar'; box.dir = 'rtl'; ps[ps.length - 1].after(box);
+    ps.forEach(function (p) {
+      var k = flat(p.innerHTML), own = !arabic(k), a = AR[k] ? chips(AR[k], true) : own ? '' : p.innerHTML;
+      if (a) box.insertAdjacentHTML('beforeend', '<p>' + a + '</p>'); if (!a || !own && !EN[k]) lost.push(k);
+      if (!own && EN[k]) { p.innerHTML = chips(EN[k], true); p.classList.add('qe'); } p.lang = 'en';
+    });
+  }
+  function both(root) {
+    var L = 'p,h2,figcaption,small,summary,th,td,.op,a.pill,.chain li>span'; $('.gate', root).forEach(ask);
+    $(L, root).forEach(function (x) { if (arabic(x.textContent) && !x.closest('.qa') && !x.querySelector(L + ',.l-ar')) x.innerHTML = two(x.innerHTML, x.matches('p')); });
+    /* a label in a drawing: its English is often longer, so it moves in from the edge. " @400:70,219" after a label = its place in the drawing that is 400 wide */
+    $('text', root).forEach(function (x) {
+      var e = EN[flat(x.textContent)], c, w, half; if (!arabic(x.textContent)) return; if (!e) { lost.push(x.textContent); return; }
+      c = x.cloneNode(); w = +x.closest('svg').getAttribute('viewBox').split(' ')[2];
+      e = e.replace(/ @(\d+):([\d.]+),([\d.]+)/g, function (_, v, px, py) { if (+v === w) { c.setAttribute('x', px); c.setAttribute('y', py); } return ''; });
+      half = e.length * 4.2 + 4; c.setAttribute('x', Math.max(half, Math.min(w - half, +c.getAttribute('x')))); c.textContent = e; c.classList.add('l-en'); x.classList.add('l-ar'); x.after(c);
+    });
+    $('[aria-label]', root).forEach(function (x) { var a = x.getAttribute('aria-label'), e = EN[flat(a)]; if (!arabic(a) || x.dataset.lEn) return; if (e) { x.dataset.lAr = a; x.dataset.lEn = e; } else lost.push(a); });
+    $('template', root).forEach(function (t) { if (t.matches('.sol,.model')) both(t.content); else t.innerHTML = two(t.innerHTML); });
+  }
+  function labels(root) { $('[data-l-en]', root).forEach(function (x) { x.setAttribute('aria-label', say2(x.dataset.lAr, x.dataset.lEn)); }); }
   function get(k) { if (TEST || LOOK) return mem[k] || []; try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
   function put(k, v) { if (TEST || LOOK) { mem[k] = v; return; } try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function unit(n, a, b, c, d) { return n === 1 ? a : n === 2 ? b : n <= 10 ? n + ' ' + c : n + ' ' + d; }
   function mins(n) { return unit(n, 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة'); }
   function span(m) {
     var d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), x = m % 60, o = [];
+    if (R.lang === 'en') { [[d, 'day'], [h, 'hour'], [d ? 0 : x, 'minute']].forEach(function (u) { if (u[0]) o.push(u[0] + ' ' + u[1] + (u[0] === 1 ? '' : 's')); }); return o.join(' and ') || '0 minutes'; }
     if (d) o.push(unit(d, 'يوم', 'يومان', 'أيام', 'يومًا'));
     if (h) o.push(unit(h, 'ساعة', 'ساعتان', 'ساعات', 'ساعة'));
     if (x && !d) o.push(mins(x));
@@ -1267,14 +2990,15 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   rev.id = 'review'; rev.innerHTML = '<div id="rev"></div>'; document.querySelector('main').appendChild(rev);
   Object.assign(rev.dataset, { group: 'قبل الامتحان', title: 'مراجعة قبل الامتحان', sub: 'الأسئلة التي أخطأت فيها، وخلاصة كل درس', min: '10', icon: 'repeat' });
   var arts = $('main article'), ids = arts.map(function (a) { return a.id; }), done = get(EXAM.key + '-done'), open = get(EXAM.key + '-gates').map(now), group = null, ul;
-  document.title = el('name').textContent = EXAM.title;
-  var LOOKS = '<button class="round look" type="button"></button>'; document.querySelector('.brand').insertAdjacentHTML('beforeend', LOOKS);
+  el('name').innerHTML = two(EXAM.title); el('reset').lastChild.replaceWith(document.createRange().createContextualFragment(' ' + two('ابدأ من جديد')));
+  Object.assign(document.querySelector('nav').dataset, { lAr: 'الدروس', lEn: 'Lessons' });
+  var LOOKS = '<span class="tops"><button class="round lang" type="button"></button><button class="round look" type="button"></button></span>'; document.querySelector('.brand').insertAdjacentHTML('beforeend', LOOKS);
   arts.forEach(function (a, k) {
-    var d = a.dataset, m = +d.min || 0, next = arts[k + 1], meta = [m ? mins(m) : '', d.tag || ''].filter(Boolean).join('، ') || d.sub || '';
-    if (d.group !== group) { group = d.group; el('list').insertAdjacentHTML('beforeend', '<h2>' + group + '</h2><ul></ul>'); ul = el('list').lastElementChild; }
-    ul.insertAdjacentHTML('beforeend', '<li><a href="#' + a.id + '" data-id="' + a.id + '"><span class="tile"><span class="mk">' + ic(d.icon || 'book-open', 20) + '</span><span class="ck">' + ic('check', 20) + '</span></span><span><b><bdi>' + d.title + '</bdi></b><small>' + meta + '</small></span></a></li>');
-    a.insertAdjacentHTML('afterbegin', '<div class="bar"><a class="pill back" href="#">' + ic('arrow-right', 18) + ' العودة إلى الدروس</a>' + LOOKS + '</div><div class="ti"><span class="tile">' + ic(d.icon || 'book-open', 28) + '</span><div><h1><bdi>' + d.title + '</bdi></h1><p>' + (d.sub || '') + '</p></div></div>');
-    a.insertAdjacentHTML('beforeend', '<p class="end"><button class="btn next" type="button" data-to="' + (next || a).id + '"><span class="un">' + ic('lock-keyhole', 20) + '</span>' + (d.next || (next ? 'أنهيت الدرس، افتح التالي' : 'أنهيت كل الدروس')) + '<span class="go2">' + ic(next ? 'arrow-left' : 'check', 20) + '</span></button>' + (a === rev ? '' : '<button class="reset redo" type="button">' + ic('rotate-ccw', 17) + ' أعد هذا الدرس من البداية</button>') + '</p>');
+    var d = a.dataset, m = +d.min || 0, next = arts[k + 1], meta = '<span class="l-ar">' + ([m ? mins(m) : '', d.tag || ''].filter(Boolean).join('، ') || d.sub || '') + '</span><span class="l-en">' + ([m ? m + ' min' : '', EN[d.tag] || ''].filter(Boolean).join(', ') || EN[d.sub] || '') + '</span>';
+    if (d.group !== group) { group = d.group; el('list').insertAdjacentHTML('beforeend', '<h2>' + two(group) + '</h2><ul></ul>'); ul = el('list').lastElementChild; }
+    ul.insertAdjacentHTML('beforeend', '<li><a href="#' + a.id + '" data-id="' + a.id + '"><span class="tile"><span class="mk">' + ic(d.icon || 'book-open', 20) + '</span><span class="ck">' + ic('check', 20) + '</span></span><span><b><bdi>' + two(d.title) + '</bdi></b><small>' + meta + '</small></span></a></li>');
+    a.insertAdjacentHTML('afterbegin', '<div class="bar"><a class="pill back" href="#">' + ic('arrow-right', 18) + ' ' + two('العودة إلى الدروس') + '</a>' + LOOKS + '</div><div class="ti"><span class="tile">' + ic(d.icon || 'book-open', 28) + '</span><div><h1><bdi>' + two(d.title) + '</bdi></h1><p>' + two(d.sub || '') + '</p></div></div>');
+    a.insertAdjacentHTML('beforeend', '<p class="end"><button class="btn next" type="button" data-to="' + (next || a).id + '"><span class="un">' + ic('lock-keyhole', 20) + '</span>' + two(d.next || (next ? 'أنهيت الدرس، افتح التالي' : 'أنهيت كل الدروس')) + '<span class="go2">' + ic(next ? 'arrow-left' : 'check', 20) + '</span></button>' + (a === rev ? '' : '<button class="reset redo" type="button">' + ic('rotate-ccw', 17) + ' ' + two('أعد هذا الدرس من البداية') + '</button>') + '</p>');
   });
   /* dress() adds the icons and the moving parts. It runs once on every piece of a lesson */
   function dress(root) {
@@ -1292,8 +3016,8 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   /* .chain.step: one line at a time. data-ask on a line = what to think about before seeing it */
   function steps(c) {
     var li = [].slice.call(c.children), n = 1, box = document.createElement('div');
-    box.className = 'ask'; box.innerHTML = '<span></span><button class="pill" type="button">' + ic('arrow-down', 18) + ' أظهر السطر</button>'; c.after(box);
-    function draw() { li.forEach(function (x, i) { x.classList.toggle('off', i >= n); }); if (n >= li.length) box.remove(); else box.firstChild.textContent = li[n].dataset.ask || 'ما السطر التالي؟'; }
+    box.className = 'ask'; box.innerHTML = '<span></span><button class="pill" type="button">' + ic('arrow-down', 18) + ' ' + two('أظهر السطر') + '</button>'; c.after(box);
+    function draw() { li.forEach(function (x, i) { x.classList.toggle('off', i >= n); }); if (n >= li.length) box.remove(); else box.firstChild.innerHTML = two(li[n].dataset.ask || 'ما السطر التالي؟'); }
     box.lastChild.addEventListener('click', function () { n++; draw(); }); c.all = function () { n = li.length; draw(); }; draw();
   }
   /* .try: every <input type="range" name="n"> is a variable. data-f = what a tile shows, data-when = when it is the wanted result, .win = shown then */
@@ -1310,7 +3034,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     }
     ins.forEach(function (i) {
       var r = document.createElement('div'); r.className = 'rg'; i.replaceWith(r); i.setAttribute('aria-label', i.name);
-      r.innerHTML = '<output></output><button type="button" class="round" aria-label="أنقص">' + ic('minus', 20) + '</button><button type="button" class="round" aria-label="زد">' + ic('plus', 20) + '</button>';
+      r.innerHTML = '<output></output><button type="button" class="round" data-l-ar="أنقص" data-l-en="Decrease">' + ic('minus', 20) + '</button><button type="button" class="round" data-l-ar="زد" data-l-en="Increase">' + ic('plus', 20) + '</button>';
       r.insertBefore(i, r.lastChild); i.addEventListener('input', draw);
       $('button', r).forEach(function (b, k) { b.addEventListener('click', function () { if (k) i.stepUp(); else i.stepDown(); draw(); }); });
     });
@@ -1322,7 +3046,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     var t = b.querySelector('table'), z = 15; if (!t || b.seenAt === b.clientWidth) return; b.seenAt = b.clientWidth; t.style.fontSize = ''; b.classList.remove('wide');
     b.classList.remove('tight'); if (b.clientWidth && b.scrollWidth > b.clientWidth + 1) b.classList.add('tight');
     while (b.clientWidth && b.scrollWidth > b.clientWidth + 1 && z >= 12) { t.style.fontSize = z + 'px'; z -= .5; }
-    b.classList.toggle('wide', b.clientWidth > 0 && b.scrollWidth > b.clientWidth + 1); if (t.dir === 'rtl') b.scrollLeft = b.scrollWidth;
+    b.classList.toggle('wide', b.clientWidth > 0 && b.scrollWidth > b.clientWidth + 1); if (t.dir === 'rtl') b.scrollLeft = R.lang === 'ar' ? b.scrollWidth : 0;
   }
   var eye = window.ResizeObserver && new ResizeObserver(function (l) { l.forEach(function (e) { fit(e.target); }); });
   /* on a phone a formula never breaks: it shrinks a little, and a long one is written one term under the other */
@@ -1350,22 +3074,22 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     var kind = g.dataset.kind, own = g.querySelector(kind === 'full' ? '.sheet' : 'ul,ol'), at = g.querySelector('template'), box, head = document.createElement('div'), qt = document.createElement('div');
     g.id = id; qt.className = 'qt'; while (g.firstElementChild !== own && g.firstElementChild !== at) qt.appendChild(g.firstElementChild);
     head.className = 'gh'; head.innerHTML = '<span class="lk">' + ic('lock-keyhole', 22) + '</span><span class="ul">' + ic('lock-keyhole-open', 22) + '</span>'; head.appendChild(qt); g.insertBefore(head, g.firstChild);
+    head.insertAdjacentHTML('beforeend', '<button class="trans" type="button" aria-pressed="false">' + ic('languages', 18) + two('ترجمة') + '</button>'); if (qt.querySelector('.qa')) head.after(qt.querySelector('.qa'));
     if (kind === 'full') {   /* the answer sheet: every .in becomes a cell with its own answer */
-      box = document.createElement('form'); box.className = 'sheet'; box.innerHTML = own.innerHTML + '<p><button class="btn" type="submit">تحقق</button></p>'; own.remove();
+      box = document.createElement('form'); box.className = 'sheet'; box.innerHTML = own.innerHTML + '<p><button class="btn" type="submit">' + two('تحقق') + '</button></p>'; own.remove();
       $('.in', box).forEach(function (x, i) {
-        var n = document.createElement('input'); n.className = 'cell'; n.dir = 'ltr'; n.autocomplete = 'off'; n.spellcheck = false; n.setAttribute('aria-label', 'الخانة ' + (i + 1));
-        Object.assign(n.dataset, x.dataset); n.style.setProperty('--n', x.dataset.a.split('|')[0].length); x.replaceWith(n);
+        var n = document.createElement('input'); n.className = 'cell'; n.dir = 'ltr'; n.autocomplete = 'off'; n.spellcheck = false; Object.assign(n.dataset, x.dataset, { lAr: 'الخانة ' + (i + 1), lEn: 'Box ' + (i + 1) }); n.style.setProperty('--n', x.dataset.a.split('|')[0].length); x.replaceWith(n);
       }); watch(box);
     } else if (kind === 'in') {
       box = document.createElement('form'); box.className = 'af';
-      box.innerHTML = '<label for="' + id + 'i">الجواب</label><div><input id="' + id + 'i" dir="auto" autocomplete="off" spellcheck="false"><button class="btn" type="submit">تحقق</button></div>';
+      box.innerHTML = '<label for="' + id + 'i">' + two('الجواب') + '</label><div><input id="' + id + 'i" dir="auto" autocomplete="off" spellcheck="false"><button class="btn" type="submit">' + two('تحقق') + '</button></div>';
     } else {
       var items = [].slice.call(own.children); box = document.createElement('div'); box.className = kind;
       mix(items.length, id, kind === 'or').forEach(function (i) {
         var b = document.createElement('button'), li = items[i]; b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
         if (li.hasAttribute('data-ok')) b.dataset.ok = '1';
         if (li.dataset.why) b.dataset.why = li.dataset.why;
-        b.innerHTML = (kind === 'or' ? '<i></i>' : '') + '<span>' + li.innerHTML + '</span>'; box.appendChild(b);
+        b.innerHTML = (kind === 'or' ? '<i></i>' : '') + '<span>' + (arabic(li.textContent) ? '<span lang="en">' + chips(EN[flat(li.innerHTML)] || (lost.push(flat(li.innerHTML)), li.innerHTML)) + '</span><span class="qa" lang="ar" dir="rtl">' + li.innerHTML + '</span>' : li.innerHTML) + '</span>'; box.appendChild(b);
       });
       own.remove();
     }
@@ -1373,7 +3097,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     var fb = document.createElement('p'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite'); g.insertBefore(fb, at);
   }
   $('.gate').forEach(function (g) { var a = g.closest('article'); g.dataset.id = a.id + '-' + name(g.outerHTML); raw[g.dataset.id] = g.outerHTML; });
-  dress(document);
+  both(document); dress(document);
   $('.gate').forEach(function (g) { frame(g, g.dataset.id); });
   miss = miss.filter(function (x) { return raw[x]; });
 
@@ -1409,13 +3133,13 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   }
   function unlock(g) {
     g.classList.add('open');
-    $('input,button', g).forEach(function (x) { x.disabled = true; });
+    $('input,button:not(.trans)', g).forEach(function (x) { x.disabled = true; });
     var h = g.querySelector('.help'), kind = g.dataset.kind; if (h) h.remove();
     if (kind === 'in') g.querySelector('input').value = g.dataset.a.split('|')[0];
     if (kind === 'full') $('.cell', g).forEach(function (x) { x.value = x.dataset.a.split('|')[0]; x.classList.remove('no'); x.classList.add('yes'); });
     if (kind === 'ch') g.querySelector('[data-ok]').classList.add('yes');
     if (kind === 'or') $('.opt', g).sort(function (a, b) { return a.dataset.i - b.dataset.i; }).forEach(function (b, k) { b.classList.add('pick'); b.querySelector('i').textContent = k + 1; b.parentNode.appendChild(b); });
-    say(g, true, part(g, 'ok') || 'صحيح.');
+    say(g, true, part(g, 'ok') || two('صحيح.'));
     if (part(g, 'model')) { h = document.createElement('div'); h.className = 'help model'; h.innerHTML = part(g, 'model'); dress(h); g.appendChild(h); }
     if (g.closest('.stage')) reveal(g.closest('.stage'));
   }
@@ -1431,25 +3155,26 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   function sheet(g) {
     var all = $('.cell', g), put1 = all.filter(function (x) { return x.value.trim(); }), bad = put1.filter(function (x) { return !same(x.value, x); }), rest = all.filter(function (x) { return !has(put1, x); });
     all.forEach(function (x) { x.classList.toggle('no', has(bad, x)); x.classList.toggle('yes', has(put1, x) && !has(bad, x)); x.setAttribute('aria-invalid', has(bad, x)); });
-    if (!put1.length) { say(g, false, 'اكتب الجواب أولًا.'); all[0].focus(); }
-    else if (bad.length) { wrong(g, bad[0].dataset.why, 'راجع الخانات التي لم يصبح إطارها أخضر. '); bad[0].focus(); bad[0].select(); }
-    else if (rest.length) { say(g, true, 'ما كتبته صحيح. أكمل الخانات الباقية.'); rest[0].focus(); }
+    if (!put1.length) { say(g, false, two('اكتب الجواب أولًا.')); all[0].focus(); }
+    else if (bad.length) { wrong(g, bad[0].dataset.why && two(bad[0].dataset.why), two('راجع الخانات التي لم يصبح إطارها أخضر.') + ' '); bad[0].focus(); bad[0].select(); }
+    else if (rest.length) { say(g, true, two('ما كتبته صحيح. أكمل الخانات الباقية.')); rest[0].focus(); }
     else right(g);
   }
   function wrong(g, why, lead) {
-    var n = +(g.dataset.n || 0) + 1, s = part(g, 'sol'); g.dataset.n = n; say(g, false, (lead || 'ليس هذا هو الجواب. ') + (why || part(g, 'hint')));
+    var n = +(g.dataset.n || 0) + 1, s = part(g, 'sol'); g.dataset.n = n; say(g, false, (lead || two('ليس هذا هو الجواب.') + ' ') + (why || part(g, 'hint')));
     if (!has(miss, g.dataset.id)) { miss.push(g.dataset.id); put(EXAM.key + '-miss', miss); paint(); }
     if (n > 1 && s && !g.querySelector('.help')) { var d = document.createElement('div'); d.className = 'help'; d.innerHTML = s; dress(d); g.appendChild(d); }
   }
   document.addEventListener('submit', function (e) {
     e.preventDefault(); var g = e.target.closest('.gate'), i = g.querySelector('input'); if (g.dataset.kind === 'full') { sheet(g); return; }
-    if (!i.value.trim()) { say(g, false, 'اكتب الجواب أولًا.'); i.focus(); return; }
+    if (!i.value.trim()) { say(g, false, two('اكتب الجواب أولًا.')); i.focus(); return; }
     if (same(i.value, g)) right(g); else { var k = $('template.no', g).filter(function (x) { return same(i.value, x); })[0]; wrong(g, k && k.innerHTML); i.select(); }
   });
   document.addEventListener('click', function (e) {
+    var tr = e.target.closest('.trans'); if (tr) { tr.setAttribute('aria-pressed', tr.closest('.gate').classList.toggle('tr')); return; }
     var o = e.target.closest('.opt'), n = e.target.closest('.next'), g = o && o.closest('.gate'), re = e.target.closest('.redo');
     if (re) { re = re.closest('article').id; put(EXAM.key + '-done', done.filter(function (x) { return x !== re; })); put(EXAM.key + '-gates', open.filter(function (x) { return x.indexOf(re + '-'); })); location.reload(); return; }
-    if (o && !o.disabled && g.dataset.kind === 'ch') { if (o.dataset.ok) right(g); else { o.classList.add('no'); o.disabled = true; wrong(g, o.dataset.why); } }
+    if (o && !o.disabled && g.dataset.kind === 'ch') { if (o.dataset.ok) right(g); else { o.classList.add('no'); o.disabled = true; wrong(g, o.dataset.why && two(o.dataset.why)); } }
     else if (o && !o.disabled) {
       var seq = g.seq || (g.seq = []), k = seq.indexOf(o);
       if (k > -1) seq.splice(k, 1); else seq.push(o);
@@ -1461,35 +3186,37 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     }
     if (n) {
       var art = n.closest('article');
-      if (n.classList.contains('off')) { var w = $('.stage.in .ask,.stage.in .gate:not(.open),#rev .gate:not(.open)', art)[0], f = w.querySelector('input,.opt:not(:disabled),button'); w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); if (f) f.focus({ preventScroll: true }); }
+      if (n.classList.contains('off')) { var w = $('.stage.in .ask,.stage.in .gate:not(.open),#rev .gate:not(.open)', art)[0], f = w.querySelector('input,.opt:not(:disabled),button:not(.trans)'); w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); if (f) f.focus({ preventScroll: true }); }
       else { if (!has(done, art.id)) { done.push(art.id); put(EXAM.key + '-done', done); } if (n.dataset.to === art.id) paint(); else location.hash = n.dataset.to; }
     }
   });
 
   /* 4. The review page: every question answered wrong, asked again, then everything marked data-sum */
   function review() {
-    var box = el('rev'); box.innerHTML = miss.length ? '<h2>أسئلة أخطأت فيها</h2><p>أجب عنها مرة ثانية. كل سؤال تجيب عنه يخرج من القائمة.</p>' : '<p class="won">' + (open.length ? 'لا يوجد سؤال أخطأت فيه وبقي بلا حل.' : 'الأسئلة التي تخطئ فيها في الدروس تُجمع هنا.') + '</p>';
+    var box = el('rev'); box.innerHTML = miss.length ? '<h2>' + two('أسئلة أخطأت فيها') + '</h2><p>' + two('أجب عنها مرة ثانية. كل سؤال تجيب عنه يخرج من القائمة.', true) + '</p>' : '<p class="won">' + two(open.length ? 'لا يوجد سؤال أخطأت فيه وبقي بلا حل.' : 'الأسئلة التي تخطئ فيها في الدروس تُجمع هنا.') + '</p>';
     miss.forEach(function (id) { box.insertAdjacentHTML('beforeend', raw[id]); });
-    dress(box); $('.gate', box).forEach(function (g) { frame(g, 'again-' + g.dataset.id); });
-    box.insertAdjacentHTML('beforeend', '<h2>خلاصة كل درس</h2>');
+    both(box); dress(box); $('.gate', box).forEach(function (g) { frame(g, 'again-' + g.dataset.id); });
+    box.insertAdjacentHTML('beforeend', '<h2>' + two('خلاصة كل درس') + '</h2>');
     arts.forEach(function (a) {
       var s = $('[data-sum]', a); if (!s.length || a === rev) return;
-      box.insertAdjacentHTML('beforeend', '<p class="from"><a class="pill sm" href="#' + a.id + '">' + ic(a.dataset.icon || 'book-open', 18) + ' <bdi>' + a.dataset.title + '</bdi></a></p>');
+      box.insertAdjacentHTML('beforeend', '<p class="from"><a class="pill sm" href="#' + a.id + '">' + ic(a.dataset.icon || 'book-open', 18) + ' <bdi>' + two(a.dataset.title) + '</bdi></a></p>');
       s.forEach(function (x) { var c = x.cloneNode(true); $('.off', c).concat(c).forEach(function (y) { y.classList.remove('off'); }); box.appendChild(c); });
-    }); watch(box);
+    }); watch(box); labels(box);
   }
 
   /* 5. "I did not understand": copies a ready question. Select a line first to ask about that line only */
   var help = document.createElement('button'); help.type = 'button'; help.className = 'lost'; document.body.appendChild(help);
-  function label(t) { help.classList.toggle('said', !!t); help.setAttribute('aria-label', 'لم أفهم'); help.innerHTML = ic(t ? 'check' : 'circle-help', 20) + '<span>' + (t || 'لم أفهم') + '</span>'; }
+  function label(t) { help.classList.toggle('said', !!t); help.setAttribute('aria-label', txt('لم أفهم')); help.innerHTML = ic(t ? 'check' : 'circle-help', 20) + '<span>' + (t || two('لم أفهم')) + '</span>'; }
   function question() {
     var a = document.querySelector('article.on'), sel = String(getSelection()).trim(), hs = $('.stage.in>h2', a).filter(function (h) { return h.offsetParent && h.getBoundingClientRect().top < innerHeight * .6; }), h = hs.pop(), t = sel, x;
     if (!t) { x = h ? h.nextElementSibling : $('.stage.in', a).concat(el('rev'))[0].firstElementChild; while (x && !x.matches('h2,.gate,.ask')) { t += x.innerText.replace(/\s+/g, ' ').trim() + '\n'; x = x.nextElementSibling; } }
-    return 'درس «' + a.dataset.title + '»' + (h ? '، جزء «' + h.textContent + '»' : '') + '. لم أفهم هذه النقطة:\n\n' + t.trim().slice(0, 900) + '\n\nاشرحها لي من الصفر بالعربية الفصحى البسيطة: ما الهدف منها، ومن أين جاء كل سطر. أجب عن هذه النقطة فقط.';
+    t = t.trim().slice(0, 900);
+    return say2('درس «' + a.dataset.title + '»' + (h ? '، جزء «' + h.innerText + '»' : '') + '. لم أفهم هذه النقطة:\n\n' + t + '\n\nاشرحها لي من الصفر بالعربية الفصحى البسيطة: ما الهدف منها، ومن أين جاء كل سطر. أجب عن هذه النقطة فقط.',
+      'Lesson “' + txt(a.dataset.title) + '”' + (h ? ', part “' + h.innerText + '”' : '') + '. I did not understand this point:\n\n' + t + '\n\nExplain it to me from scratch in simple English: what is it for, and where does every line come from? Answer this point only.');
   }
   help.addEventListener('mousedown', function (e) { e.preventDefault(); });
   help.addEventListener('click', function () {
-    var t = question(), ok = function () { label('نُسخ السؤال. الصقه في أي مساعد ذكي'); setTimeout(function () { label(); }, 2600); };
+    var t = question(), ok = function () { label(say2('نُسخ السؤال. الصقه في أي مساعد ذكي', 'Question copied. Paste it into any AI assistant')); setTimeout(function () { label(); }, 2600); };
     function old() { var x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); ok(); }
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
   });
@@ -1497,23 +3224,36 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 
   /* Dark or light: the button shows the look it leads to. The choice stays on this device, for every study page */
   function look(t) {
-    var to = t === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح'; R.classList.add('flip'); R.dataset.look = t;
+    var to = t === 'light' ? say2('الوضع الداكن', 'Dark look') : say2('الوضع الفاتح', 'Light look'); R.classList.add('flip'); R.dataset.look = t;
     $('.look').forEach(function (b) { b.innerHTML = ic(t === 'light' ? 'moon' : 'sun', 22); b.title = to; b.setAttribute('aria-label', to); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { R.classList.remove('flip'); }); });
   }
   $('.look').forEach(function (b) { b.addEventListener('click', function () { var t = R.dataset.look === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem('study-look', t); } catch (e) {} }); });
   look(R.dataset.look);
 
+  /* Arabic or English: the button shows the language it leads to. The line at the top of the screen stays in its place, although the two texts differ in length */
+  function speak(t) {
+    var at = scrollY > 20 && $('article.on .stage.in>*,article.on #rev>*').filter(function (x) { return x.offsetParent && x.getBoundingClientRect().bottom > 40; })[0], y = at && at.getBoundingClientRect().top;
+    R.lang = t; R.dir = t === 'en' ? 'ltr' : 'rtl'; document.title = txt(EXAM.title);
+    $('.lang').forEach(function (b) { b.textContent = t === 'en' ? 'ع' : 'EN'; b.lang = t === 'en' ? 'ar' : 'en'; b.title = t === 'en' ? 'العربية' : 'English'; b.setAttribute('aria-label', b.title); });
+    labels(document); label(); look(R.dataset.look); paint();
+    $('.scroll,.viz,.chain,.model,.help,p').forEach(function (b) { b.seenAt = b.oneAt = 0; if (b.matches('.scroll')) fit(b); else if (typeof one === 'function' && (!b.matches('p') || b.querySelector('.c.f'))) one(b); });
+    function hold() { if (at) scrollBy(0, at.getBoundingClientRect().top - y); }
+    hold(); requestAnimationFrame(function () { requestAnimationFrame(hold); });   /* once more, after the tables and formulas have found their size */
+  }
+  $('.lang').forEach(function (b) { b.addEventListener('click', function () { var t = R.lang === 'en' ? 'ar' : 'en'; speak(t); try { localStorage.setItem('study-lang', t); } catch (e) {} }); });
+  speak(R.lang);
+
   /* 6. Show one lesson, the progress and the time left */
   function paint() {
     var cur = (document.querySelector('article.on') || {}).id, left = 0, t = Math.floor((new Date(EXAM.when) - new Date()) / 60000);
     $('#list a').forEach(function (a) { a.classList.toggle('done', has(done, a.dataset.id)); });
     arts.forEach(function (a) { if (!has(done, a.id)) left += +a.dataset.min || 0; });
-    $('#list a[data-id=review] small').forEach(function (x) { x.textContent = miss.length ? unit(miss.length, 'سؤال واحد أخطأت فيه', 'سؤالان أخطأت فيهما', 'أسئلة أخطأت فيها', 'سؤالًا أخطأت فيه') : 'خلاصة كل الدروس'; });
+    $('#list a[data-id=review] small').forEach(function (x) { x.textContent = miss.length ? say2(unit(miss.length, 'سؤال واحد أخطأت فيه', 'سؤالان أخطأت فيهما', 'أسئلة أخطأت فيها', 'سؤالًا أخطأت فيه'), miss.length + (miss.length === 1 ? ' question' : ' questions') + ' you got wrong') : txt('خلاصة كل الدروس'); });
     el('bits').innerHTML = ids.map(function (i) { return '<b class="' + (has(done, i) ? 'ok' : '') + (i === cur ? ' now' : '') + '">' + (has(done, i) ? 1 : 0) + '</b>'; }).join('');
-    el('count').textContent = 'أنهيت ' + ids.filter(function (i) { return has(done, i); }).length + ' من ' + ids.length;
-    el('clock').textContent = 'الامتحان يوم الخميس 31/12';
-    el('left').textContent = left ? 'بقي من الدراسة ' + span(left) : 'أنهيت كل الدروس';
+    el('count').textContent = say2('أنهيت ', 'Finished ') + ids.filter(function (i) { return has(done, i); }).length + say2(' من ', ' of ') + ids.length;
+    el('clock').textContent = say2('الامتحان يوم الخميس 31/12', 'The exam is on Thursday 31/12');
+    el('left').textContent = left ? say2('بقي من الدراسة ', 'Study time left: ') + span(left) : txt('أنهيت كل الدروس');
   }
   function show() {
     var id = location.hash.slice(1), o = has(ids, id); R.classList.toggle('open', o);
@@ -1523,7 +3263,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     $('#list a').forEach(function (a) { var on = a.dataset.id === id; a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'step'); a.scrollIntoView({ block: 'nearest' }); } else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0); paint();
   }
-  el('reset').addEventListener('click', function () { if (!this.dataset.sure) { var B = this, was = B.innerHTML; B.dataset.sure = 1; B.textContent = 'ستُقفل كل الدروس. اضغط مرة ثانية للتأكيد'; setTimeout(function () { delete B.dataset.sure; B.innerHTML = was; }, 5000); } else { put(EXAM.key + '-done', []); put(EXAM.key + '-gates', []); put(EXAM.key + '-miss', []); location.reload(); } });
+  el('reset').addEventListener('click', function () { if (!this.dataset.sure) { var B = this, was = B.innerHTML; B.dataset.sure = 1; B.textContent = say2('ستُقفل كل الدروس. اضغط مرة ثانية للتأكيد', 'All lessons will be locked. Press again to confirm'); setTimeout(function () { delete B.dataset.sure; B.innerHTML = was; }, 5000); } else { put(EXAM.key + '-done', []); put(EXAM.key + '-gates', []); put(EXAM.key + '-miss', []); location.reload(); } });
   window.addEventListener('hashchange', show); setInterval(paint, 30000); show();
 
   /* 7. Look at everything: ?all opens every stage and line and saves nothing. The title gives the height of each lesson, &y=1700 starts lower */
@@ -1537,7 +3277,23 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 
   /* 8. Self test: open the page with ?test at the end of the address. It solves every question, right and wrong, and saves nothing */
   if (TEST) (async function () {
-    var bad = [], n = 0;
+    var bad = [], n = 0, seen = function (x) { return x.getClientRects().length > 0; };
+    /* shows a lesson in both languages: nothing wider than the window, no Arabic left in the English, no Arabic in a question before its button is pressed */
+    var langs = function (a) {
+      var was = R.lang; ['en', 'ar'].forEach(function (t) {
+        speak(t); if (R.scrollWidth > R.clientWidth) bad.push(a.id + ', ' + t + ': wider than the window');
+        if (t === 'en') { var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), x; while ((x = w.nextNode())) if (arabic(x.data) && seen(x.parentNode) && !x.parentNode.closest('.lang,.qa')) bad.push(a.id + ': Arabic in the English page: ' + x.data.slice(0, 40)); }
+        if (t === 'en') $('[aria-label]').forEach(function (x) { if (arabic(x.getAttribute('aria-label')) && !x.matches('.lang')) bad.push(a.id + ': Arabic name in the English page: ' + x.getAttribute('aria-label')); });
+        $('.gate', a).forEach(function (g) { if (!g.classList.contains('tr') && $('.qt p,.opt span', g).some(function (x) { return !x.matches('.qa') && !x.querySelector('.qa') && !x.closest('.qa') && arabic(x.textContent); })) bad.push(g.id + ', ' + t + ': the question is not in English'); });
+      }); speak(was);
+    };
+    /* the translation button adds the Arabic and keeps the English, before the question is solved and after */
+    var press = function (g, when) {
+      var b = g.querySelector('.trans'), qa = g.querySelector('.qa'), q = $('.qt p', g)[0]; if (!b || !qa || !q) { bad.push(g.id + ': no translation button'); return; }
+      if (seen(qa)) bad.push(g.id + ': the translation shows before it is asked for, ' + when); b.click();
+      if ($('.qa', g).some(function (x) { return !seen(x); }) || !arabic(qa.textContent) || !seen(q) || b.getAttribute('aria-pressed') !== 'true') bad.push(g.id + ': the translation button does not work, ' + when); b.click();
+      if (seen(qa)) bad.push(g.id + ': the translation does not close, ' + when);
+    };
     if (ids.some(function (x, i) { return !x || ids.indexOf(x) !== i; })) bad.push('lesson ids missing or repeated');
     for (var a of arts) {
       location.hash = a.id; await wait(60); var gs = $('.gate', a), next = a.querySelector('.next');
@@ -1557,6 +3313,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
         while (st && (tb = st.querySelector('.turn-on .btn'))) { if (!tb.offsetParent) bad.push(g.id + ': a part button is hidden'); tb.click(); }
         if (!g.offsetParent) bad.push(g.id + ': hidden when needed');
         if (gs.slice(gs.indexOf(g) + 1).some(function (x) { return x.offsetParent && x.closest('.stage') !== g.closest('.stage'); })) bad.push(g.id + ': a later stage is already visible');
+        press(g, 'before solving');
         ['hint', 'ok'].forEach(function (c) { if (!part(g, c)) bad.push(g.id + ': no ' + c); });
         if (k === 'in' && !g.dataset.a) { bad.push(g.id + ': no answer'); continue; }
         if (k === 'ch' && opts.filter(function (o) { return o.dataset.ok; }).length !== 1) { bad.push(g.id + ': needs one right option'); continue; }
@@ -1576,15 +3333,16 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
         if (k === 'in') type(' ' + g.dataset.a.split('|').pop() + ' ');
         if (k === 'ch') opts.filter(function (o) { return o.dataset.ok; })[0].click();
         if (k === 'or') opts.forEach(function (o) { o.click(); });
-        if (!g.classList.contains('open')) bad.push(g.id + ': right answer refused');
+        if (!g.classList.contains('open')) bad.push(g.id + ': right answer refused'); press(g, 'after solving');
         await wait(20);
       }
       $('img', a).forEach(function (i) { if (!i.naturalWidth) bad.push(a.id + ': broken picture ' + i.alt); });
-      if (R.scrollWidth > R.clientWidth) bad.push(a.id + ': wider than the window');
+      langs(a);
       if (next.classList.contains('off')) bad.push(a.id + ': next stays locked'); next.click(); await wait(60);
       if (!has(done, a.id)) bad.push(a.id + ': not saved as done');
     }
     if (miss.length) bad.push('review: questions left after solving them');
+    lost.filter(function (k, i) { return lost.indexOf(k) === i; }).forEach(function (k) { bad.push('no pair in #en for: ' + k.slice(0, 60)); });
     var msg = 'TEST lessons ' + (arts.length - 1) + ', questions ' + n + ', problems ' + bad.length + (bad.length ? ': ' + bad.join(' | ') : '');
     document.title = msg; el('name').textContent = msg;
   })();
