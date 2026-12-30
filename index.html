@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الطرق العددية</title>
-<meta name="claude:search" content="Interactive Arabic study page for a numerical methods final exam. Ten short lessons on errors, rounding, derivatives, Taylor and Maclaurin series, bisection and Newton-Raphson, with questions to solve after every example and a final review. Dark page that works on phones.">
+<meta name="claude:search" content="Interactive Arabic study page for a numerical methods final exam. Ten short lessons on errors, rounding, derivatives, Taylor and Maclaurin series, bisection and Newton-Raphson, with questions to solve after every example and a final review. Dark and light looks, works on phones.">
 <!-- Study page for الطرق العددية (NUME301), final exam 31/12/2026. Made from the study-page skill template. ?test solves every question, ?all opens everything. -->
 <script>
 var EXAM = {
@@ -13,6 +13,11 @@ var EXAM = {
   key: 'numerical-methods-2026'
 };
 document.documentElement.classList.add('js');
+/* dark or light: the choice saved on this device, or the look of the device itself. Set before the page is drawn, so the other look never flashes */
+(function (t) {
+  try { t = localStorage.getItem('study-look'); } catch (e) {}
+  document.documentElement.dataset.look = /^(dark|light)$/.test(t) ? t : matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark';
+})();
 var LAB = {"'7.83' + d":function(d){return ('7.83' + d)},
 "d >= 5":function(d){return (d >= 5)},
 "d >= 5 ? '7.84' : '7.83'":function(d){return (d >= 5 ? '7.84' : '7.83')},
@@ -23,8 +28,9 @@ var LAB = {"'7.83' + d":function(d){return ('7.83' + d)},
 "x * x * x - x - 2":function(x){return (x * x * x - x - 2)}};
 </script>
 <style>
-/* ===== DESIGN. Dark only. Green is used for the chosen lesson, the main button and the right answer, nothing else. ===== */
-:root{--page:#000;--text:#fff;--text2:#B0B0B7;--fill:#232327;--card:#17171A;--tile:#2C2C31;--hair:rgba(255,255,255,.16);--green:#00FF41;--on:#000;--ease:220ms ease-out;color-scheme:dark}
+/* ===== DESIGN. Two looks, dark and light: only the colors in the next two lines differ. Green is used for the chosen lesson, the main button and the right answer, nothing else. ===== */
+:root{--page:#000;--text:#fff;--text2:#B0B0B7;--fill:#232327;--card:#17171A;--tile:#2C2C31;--hair:rgba(255,255,255,.16);--green:#00FF41;--on:#000;--glass:rgba(30,30,34,.62);--rim:rgba(255,255,255,.18);--lift:rgba(0,0,0,.6);--ease:220ms ease-out;color-scheme:dark}
+:root[data-look=light]{--page:#fff;--text:#000;--text2:#4D4D55;--fill:#E9E9EE;--card:#F3F3F6;--tile:#DFDFE6;--hair:rgba(0,0,0,.14);--green:#00852A;--on:#fff;--glass:rgba(255,255,255,.7);--rim:rgba(0,0,0,.12);--lift:rgba(0,0,0,.18);color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.95 Vazirmatn,"Segoe UI",Tahoma,sans-serif}
 p{margin:8px 0}
@@ -63,7 +69,9 @@ article{max-width:740px;margin:0 auto}
 .js article,.js .stage{display:none}.js article.on{display:block}.js .stage.in{display:block}
 .stage.new{animation:rise 240ms ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.pill.back{display:none}
+/* .look = the dark or light button: beside the subject name, and in .bar at the top of a lesson when the list is hidden */
+.bar{display:none}.round.look{background:var(--fill)}
+.flip *{transition:none!important} /* every color changes at the same moment */
 .ti{display:flex;align-items:center;gap:16px;margin:28px 0 18px}
 .ti .tile{width:60px;height:60px;border-radius:20px}
 h1{margin:0;font:700 28px/1.35 Kufam,Vazirmatn,sans-serif}
@@ -147,7 +155,7 @@ table.txt{width:100%;direction:rtl}
 .dg .bx{fill:var(--tile);stroke:var(--text2);stroke-width:1.2}.dg .sol{fill:var(--text)}.dg .ar{stroke:currentColor;stroke-width:2;fill:none}.dg .ds{stroke-dasharray:6 5}
 .pic{margin:16px 0;padding:16px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--hair);text-align:center}
 .pic figcaption{margin-bottom:14px;line-height:1.6}.pic figcaption b{display:block;font-size:17px;font-weight:700;direction:ltr}.pic figcaption small{font-size:13px;color:var(--text2)}
-.pic img{display:block;max-width:100%;height:auto;margin:0 auto;filter:invert(1) hue-rotate(180deg)}
+.pic img{display:block;max-width:100%;height:auto;margin:0 auto;filter:invert(1) hue-rotate(180deg)}[data-look=light] .pic img{filter:none}
 
 /* .q = a real exam question solved step by step */
 .q{margin:22px 0;padding:18px 22px;border-radius:26px;background:var(--card)}
@@ -194,18 +202,19 @@ input{flex:1 1 180px;min-width:0;height:54px;padding:0 20px;border:0;border-radi
 .opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 20px;border:0;border-radius:26px;background:var(--fill);color:var(--text);font:500 16px/1.6 Vazirmatn,sans-serif;text-align:right;cursor:pointer;transition:transform var(--ease),background var(--ease)}
 .opt:disabled{cursor:default}.opt.no{color:var(--text2);text-decoration:line-through}.opt.yes{background:var(--green);color:var(--on)}
 .opt i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--text2);font-style:normal;font-weight:700;line-height:28px;text-align:center}.opt.pick i{background:var(--green);color:var(--on);box-shadow:none}
+.opt .c{background:none} /* a formula takes the color of its option, so it stays readable on green */
 .fb{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-weight:600}.fb:empty{display:none}.fb .ic{margin-top:5px}
 .help{margin-top:12px;padding:16px;border-radius:22px;background:var(--card);text-align:center}
 
 /* the floating "I did not understand" button, and the review page */
-.lost{position:fixed;left:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:rgba(30,30,34,.62);-webkit-backdrop-filter:blur(13px) saturate(1.8);backdrop-filter:blur(13px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.6);color:var(--text);font:600 15px Vazirmatn,sans-serif;cursor:pointer;transition:transform var(--ease)}
+.lost{position:fixed;left:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(13px) saturate(1.8);backdrop-filter:blur(13px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--rim),0 8px 24px var(--lift);color:var(--text);font:600 15px Vazirmatn,sans-serif;cursor:pointer;transition:transform var(--ease)}
 .from{margin:26px 0 0}
 
 @media(hover:hover){.round:hover{background:var(--hair)}nav li a:not(.on):hover{background:var(--card)}.pill:hover,.opt:hover:not(:disabled){background:var(--hair)}.opt.yes:hover{background:var(--green)}}
 nav li a:active,.pill:active,.btn:active,.opt:active,.round:active,.lost:active{transform:scale(.97)}
 /* narrow window: the list first, then one lesson with a back button */
 @media(max-width:960px){.app{display:block}nav{position:static;height:auto;border:0;padding:20px 20px 60px}main{padding:10px 20px 72px}
-.js main{display:none}.js.open nav{display:none}.js.open main{display:block}.js:not(.open) .lost{display:none}.pill.back{display:inline-flex;margin:14px 0 0}.ti{margin-top:18px}.chain li{grid-template-columns:1fr;gap:4px}.chain b{order:0;justify-self:start}}
+.js main{display:none}.js.open nav{display:none}.js.open main{display:block}.js:not(.open) .lost{display:none}.bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0}.ti{margin-top:18px}.chain li{grid-template-columns:1fr;gap:4px}.chain b{order:0;justify-self:start}}
 /* a phone: tighter margins, wide tables slide inside their card, the help button is a small circle */
 @media(max-width:600px){main{padding:4px 14px 96px}nav{padding:16px 14px 60px}h1{font-size:24px}article h2{font-size:19px}.ti{gap:12px}.ti .tile{width:52px;height:52px}
 .viz{padding:16px 12px;border-radius:20px}.gate{padding:18px 14px;border-radius:22px}.tk b{min-width:44px;padding:9px 10px;font-size:17px}.o{line-height:46px;font-size:18px}.flow{gap:10px 6px}td,th{padding:7px 7px}th{white-space:normal;line-height:1.5}.sheet td,.sheet th{padding:6px 4px}.sheet th{font-size:12px}.txt td,.txt th{padding:9px 6px;font-size:14px;line-height:1.6}.txt .c{padding:0 5px;font-size:12px}
@@ -1177,7 +1186,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 
 </main>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
 <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
 <symbol id="i-superscript" viewBox="0 0 24 24"><path d="m4 19 8-8"/><path d="m12 19-8-8"/><path d="M20 12h-4c0-1.5.442-2 1.5-2.5S20 8.334 20 7.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/></symbol>
 <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
@@ -1209,6 +1218,8 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
 <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
 <symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
 <symbol id="i-lock-keyhole-open" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /> <rect width="18" height="12" x="3" y="10" rx="2" /> <path d="M7 10V7a5 5 0 0 1 9.33-2.5" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
 <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
@@ -1257,11 +1268,12 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
   Object.assign(rev.dataset, { group: 'قبل الامتحان', title: 'مراجعة قبل الامتحان', sub: 'الأسئلة التي أخطأت فيها، وخلاصة كل درس', min: '10', icon: 'repeat' });
   var arts = $('main article'), ids = arts.map(function (a) { return a.id; }), done = get(EXAM.key + '-done'), open = get(EXAM.key + '-gates').map(now), group = null, ul;
   document.title = el('name').textContent = EXAM.title;
+  var LOOKS = '<button class="round look" type="button"></button>'; document.querySelector('.brand').insertAdjacentHTML('beforeend', LOOKS);
   arts.forEach(function (a, k) {
     var d = a.dataset, m = +d.min || 0, next = arts[k + 1], meta = [m ? mins(m) : '', d.tag || ''].filter(Boolean).join('، ') || d.sub || '';
     if (d.group !== group) { group = d.group; el('list').insertAdjacentHTML('beforeend', '<h2>' + group + '</h2><ul></ul>'); ul = el('list').lastElementChild; }
     ul.insertAdjacentHTML('beforeend', '<li><a href="#' + a.id + '" data-id="' + a.id + '"><span class="tile"><span class="mk">' + ic(d.icon || 'book-open', 20) + '</span><span class="ck">' + ic('check', 20) + '</span></span><span><b><bdi>' + d.title + '</bdi></b><small>' + meta + '</small></span></a></li>');
-    a.insertAdjacentHTML('afterbegin', '<a class="pill back" href="#">' + ic('arrow-right', 18) + ' العودة إلى الدروس</a><div class="ti"><span class="tile">' + ic(d.icon || 'book-open', 28) + '</span><div><h1><bdi>' + d.title + '</bdi></h1><p>' + (d.sub || '') + '</p></div></div>');
+    a.insertAdjacentHTML('afterbegin', '<div class="bar"><a class="pill back" href="#">' + ic('arrow-right', 18) + ' العودة إلى الدروس</a>' + LOOKS + '</div><div class="ti"><span class="tile">' + ic(d.icon || 'book-open', 28) + '</span><div><h1><bdi>' + d.title + '</bdi></h1><p>' + (d.sub || '') + '</p></div></div>');
     a.insertAdjacentHTML('beforeend', '<p class="end"><button class="btn next" type="button" data-to="' + (next || a).id + '"><span class="un">' + ic('lock-keyhole', 20) + '</span>' + (d.next || (next ? 'أنهيت الدرس، افتح التالي' : 'أنهيت كل الدروس')) + '<span class="go2">' + ic(next ? 'arrow-left' : 'check', 20) + '</span></button>' + (a === rev ? '' : '<button class="reset redo" type="button">' + ic('rotate-ccw', 17) + ' أعد هذا الدرس من البداية</button>') + '</p>');
   });
   /* dress() adds the icons and the moving parts. It runs once on every piece of a lesson */
@@ -1420,7 +1432,7 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     var all = $('.cell', g), put1 = all.filter(function (x) { return x.value.trim(); }), bad = put1.filter(function (x) { return !same(x.value, x); }), rest = all.filter(function (x) { return !has(put1, x); });
     all.forEach(function (x) { x.classList.toggle('no', has(bad, x)); x.classList.toggle('yes', has(put1, x) && !has(bad, x)); x.setAttribute('aria-invalid', has(bad, x)); });
     if (!put1.length) { say(g, false, 'اكتب الجواب أولًا.'); all[0].focus(); }
-    else if (bad.length) { wrong(g, bad[0].dataset.why, 'راجع الخانات ذات الإطار الأبيض. '); bad[0].focus(); bad[0].select(); }
+    else if (bad.length) { wrong(g, bad[0].dataset.why, 'راجع الخانات التي لم يصبح إطارها أخضر. '); bad[0].focus(); bad[0].select(); }
     else if (rest.length) { say(g, true, 'ما كتبته صحيح. أكمل الخانات الباقية.'); rest[0].focus(); }
     else right(g);
   }
@@ -1482,6 +1494,15 @@ html:not(.js) li[data-ok]::after{content:'  ✓';font-weight:700}html:not(.js) .
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
   });
   label();
+
+  /* Dark or light: the button shows the look it leads to. The choice stays on this device, for every study page */
+  function look(t) {
+    var to = t === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح'; R.classList.add('flip'); R.dataset.look = t;
+    $('.look').forEach(function (b) { b.innerHTML = ic(t === 'light' ? 'moon' : 'sun', 22); b.title = to; b.setAttribute('aria-label', to); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { R.classList.remove('flip'); }); });
+  }
+  $('.look').forEach(function (b) { b.addEventListener('click', function () { var t = R.dataset.look === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem('study-look', t); } catch (e) {} }); });
+  look(R.dataset.look);
 
   /* 6. Show one lesson, the progress and the time left */
   function paint() {
